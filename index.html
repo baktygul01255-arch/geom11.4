@@ -1,0 +1,1926 @@
+<!doctype html><html lang="kk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style><title>Векторды жіктеу</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<style>
+/* Layout: school-notebook sheet on graph paper. Sticky header, pill tabs, one card per topic
+   (text left, rotatable 3D figure right), reference grid, floating pen toolbar over an ink layer. */
+:root{
+  --u:1.25; --k:1.15; --ul:1.12;
+  --paper:#f6f8fd; --grid:#dde5f4; --surface:#ffffff; --surface-2:#eef3fc;
+  --ink:#142040; --ink-2:#4b5979; --rule:#ccd6ea;
+  --accent:#2447c5; --accent-ink:#ffffff; --accent-soft:rgba(36,71,197,.12);
+  --margin:#d63e4f;
+  --plane-a:rgba(36,71,197,.17); --edge-a:#2447c5;
+  --plane-b:rgba(214,62,79,.17); --edge-b:#d63e4f;
+  --plane-c:rgba(17,122,85,.17); --edge-c:#117a55;
+  --good:#117a55; --good-soft:rgba(17,122,85,.12); --bad:#c2303f; --bad-soft:rgba(194,48,63,.11);
+  --pen-1:#1b3fd0; --pen-2:#d3263f; --pen-3:#0f8a5f;
+  --font-display:'Source Serif 4','Noto Serif',Georgia,serif;
+  --font-ui:'IBM Plex Sans','Noto Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#061a19; --grid:#0d2d2b; --surface:#0b2523; --surface-2:#10312f;
+    --ink:#e8f8f4; --ink-2:#a8d0c9; --rule:#2a5a56;
+    --accent:#4de3c2; --accent-ink:#03211d; --accent-soft:rgba(77,227,194,.17);
+    --margin:#ff9ba6;
+    --plane-a:rgba(79,216,232,.22); --edge-a:#52dcec;
+    --plane-b:rgba(255,155,166,.22); --edge-b:#ff9ba6;
+    --plane-c:rgba(166,232,107,.22); --edge-c:#a9e86d;
+    --good:#6ee7a8; --good-soft:rgba(110,231,168,.16); --bad:#ff9ba6; --bad-soft:rgba(255,155,166,.15);
+    --pen-1:#62e4f2; --pen-2:#ff9ba6; --pen-3:#b2ee78;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#061a19; --grid:#0d2d2b; --surface:#0b2523; --surface-2:#10312f;
+    --ink:#e8f8f4; --ink-2:#a8d0c9; --rule:#2a5a56;
+    --accent:#4de3c2; --accent-ink:#03211d; --accent-soft:rgba(77,227,194,.17);
+    --margin:#ff9ba6;
+    --plane-a:rgba(79,216,232,.22); --edge-a:#52dcec;
+    --plane-b:rgba(255,155,166,.22); --edge-b:#ff9ba6;
+    --plane-c:rgba(166,232,107,.22); --edge-c:#a9e86d;
+    --good:#6ee7a8; --good-soft:rgba(110,231,168,.16); --bad:#ff9ba6; --bad-soft:rgba(255,155,166,.15);
+    --pen-1:#62e4f2; --pen-2:#ff9ba6; --pen-3:#b2ee78;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px;
+  color:var(--ink); font:400 calc(16px*var(--u))/1.5 var(--font-ui); -webkit-text-size-adjust:100%;
+}
+button,input{font-family:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{width:100%;max-width:calc(1080px*var(--u));margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.app{padding-block:0 110px}
+
+/* header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--paper);border-bottom:1px solid var(--rule)}
+.top-in{flex-wrap:wrap;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:10px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand svg{flex:none}
+.brand-txt{min-width:0}
+.brand-t{font:600 calc(21px*var(--ul))/1.1 var(--font-display);letter-spacing:-.01em;white-space:nowrap}
+.brand-s{font-size:calc(12.5px*var(--u));color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctrl{flex-wrap:wrap;display:flex;align-items:center;gap:8px;flex:none}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:var(--surface)}
+.seg button{border:0;background:transparent;color:var(--ink-2);font:600 calc(13px*var(--u)) var(--font-ui);padding:0 11px;min-height:calc(38px*var(--k));cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.icon-btn{width:calc(38px*var(--k));height:calc(38px*var(--k));display:grid;place-items:center;border:1px solid var(--rule);border-radius:10px;background:var(--surface);color:var(--ink);cursor:pointer}
+.icon-btn svg,.tool svg{display:block}
+
+/* tabs */
+.tabs{display:flex;gap:8px;padding-block:14px 4px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;border:1px solid var(--rule);background:var(--surface);color:var(--ink-2);font:600 calc(15px*var(--u)) var(--font-ui);padding:0 16px;min-height:calc(42px*var(--k));border-radius:999px;cursor:pointer;white-space:nowrap}
+.tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+
+/* sheet */
+.sheet{position:relative}
+.stack{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;padding-block:12px 24px}
+.intro{margin:6px 0 0;max-width:64ch;color:var(--ink-2);font-size:calc(15.5px*var(--u))}
+.src-note{margin:0;font-size:calc(12.5px*var(--u));color:var(--ink-2)}
+.legend{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:0 14px}
+.legend summary{cursor:pointer;font-weight:600;min-height:calc(46px*var(--k));display:flex;align-items:center}
+.legend-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px 18px;padding:2px 0 14px;margin:0;list-style:none}
+.legend-g li{display:flex;gap:10px;align-items:baseline;min-width:0}
+.legend-g b{font:italic 600 calc(17px*var(--u)) var(--font-display);white-space:nowrap;min-width:5.4em}
+.legend-g span{font-size:calc(14px*var(--u));color:var(--ink-2)}
+
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:16px;padding:18px;display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+@media (min-width:820px){.card{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);padding:24px;gap:30px}}
+.c-text{display:flex;flex-direction:column;gap:14px;min-width:0}
+.c-head{display:flex;align-items:center;gap:10px}
+.tag{flex:none;background:var(--accent);color:var(--accent-ink);font:700 calc(14px*var(--u)) var(--font-ui);letter-spacing:.03em;padding:4px 10px;border-radius:8px;white-space:nowrap}
+.c-head h2{margin:0;font:600 calc(22px*var(--u))/1.2 var(--font-display);text-wrap:balance}
+.stmt{margin:0;font:400 calc(19px*var(--u))/1.5 var(--font-display);max-width:58ch}
+.defs{margin:0;padding-left:1.2em;display:grid;gap:4px;font-size:calc(15px*var(--u));color:var(--ink-2);max-width:60ch}
+.sym{margin:0;background:var(--surface-2);border-radius:10px;padding:10px 12px;font:italic 400 calc(17px*var(--u))/1.5 var(--font-display);overflow-wrap:anywhere}
+.sym small{display:block;font:600 calc(11px*var(--u)) var(--font-ui);font-style:normal;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-2);margin-bottom:2px}
+.real{border-top:1px dashed var(--rule);padding-top:12px}
+.real small{font:600 calc(11px*var(--u)) var(--font-ui);letter-spacing:.09em;text-transform:uppercase;color:var(--margin)}
+.real p{margin:2px 0 0;font-size:calc(15px*var(--u));color:var(--ink-2);max-width:58ch}
+.extra{margin:0;border-top:1px dashed var(--rule);padding-top:12px;font-size:calc(15px*var(--u));max-width:60ch}
+.extra b{font-weight:600}
+.proof{border-top:1px dashed var(--rule);padding-top:4px}
+.proof summary{cursor:pointer;font-weight:600;min-height:calc(44px*var(--k));display:flex;align-items:center}
+.proof ol{margin:0;padding-left:1.3em;display:grid;gap:8px;font-size:calc(15.5px*var(--u));max-width:60ch}
+.proof li::marker{font-weight:600;color:var(--ink-2)}
+.ref{display:inline-block;font:700 calc(12px*var(--u)) var(--font-ui);background:var(--accent-soft);color:var(--accent);border-radius:6px;padding:0 6px;margin-left:4px;white-space:nowrap}
+
+/* figure */
+.c-fig{min-width:0}
+.fig{margin:0;background:var(--surface-2);border:1px solid var(--rule);border-radius:12px;overflow:hidden}
+.fig svg{display:block;width:100%;height:auto;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.fig svg.grab{cursor:grabbing}
+.fig figcaption{padding:10px 14px;border-top:1px solid var(--rule);font-size:calc(14.5px*var(--u));line-height:1.45;color:var(--ink-2);min-height:5.2em}
+.counts{display:flex;gap:8px;margin-top:10px}
+.count{flex:1;min-width:0;background:var(--surface-2);border:1px solid var(--rule);border-radius:10px;padding:6px 10px;display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.count span{font-size:calc(12.5px*var(--u));color:var(--ink-2);min-width:0;overflow-wrap:anywhere}
+.count b{font:600 calc(22px*var(--u)) var(--font-display);font-variant-numeric:tabular-nums}
+.modes{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.mode{border:1px solid var(--rule);background:var(--surface);color:var(--ink-2);font:600 calc(13.5px*var(--u)) var(--font-ui);border-radius:999px;padding:0 14px;min-height:calc(38px*var(--k));cursor:pointer}
+.mode[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.slider{display:flex;align-items:center;gap:12px;margin-top:10px;font-weight:600;font-size:calc(14px*var(--u))}
+.slider span{white-space:nowrap;min-width:4.2em;font-variant-numeric:tabular-nums}
+.slider input{flex:1;min-width:0;accent-color:var(--accent);min-height:calc(30px*var(--k))}
+.fig-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:6px;font-size:calc(12.5px*var(--u));color:var(--ink-2)}
+.link-btn{border:0;background:transparent;color:var(--accent);font:600 calc(13px*var(--u)) var(--font-ui);cursor:pointer;min-height:calc(36px*var(--k));padding:0 4px}
+.pl-a{fill:var(--plane-a);stroke:var(--edge-a);stroke-width:1.5;stroke-linejoin:round}
+.pl-b{fill:var(--plane-b);stroke:var(--edge-b);stroke-width:1.5;stroke-linejoin:round}
+.pl-c{fill:var(--plane-c);stroke:var(--edge-c);stroke-width:1.5;stroke-linejoin:round}
+.pl-f{fill:var(--plane-a);stroke:none}
+.ln{fill:none;stroke-linecap:round}
+.ln-ink{stroke:var(--ink)} .ln-accent{stroke:var(--accent)} .ln-faint{stroke:var(--ink-2)}
+.pt{fill:var(--ink);stroke:var(--surface-2);stroke-width:2}
+.lbl{font:italic 600 calc(18px*var(--ul)) var(--font-display);fill:var(--ink);text-anchor:middle;dominant-baseline:middle;paint-order:stroke;stroke:var(--surface-2);stroke-width:3px}
+.lbl-h{fill:var(--ink-2)}
+.lbl-a{fill:var(--edge-a)} .lbl-b{fill:var(--edge-b)} .lbl-c{fill:var(--edge-c)} .lbl-ln{fill:var(--accent)}
+.lbl-pl{font-size:calc(21px*var(--ul))}
+
+/* reference */
+.ref-tools{display:grid;gap:10px}
+.search{width:100%;min-height:calc(46px*var(--k));border:1px solid var(--rule);border-radius:12px;background:var(--surface);color:var(--ink);font:500 calc(16px*var(--u)) var(--font-ui);padding:0 14px}
+.search::placeholder{color:var(--ink-2)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.rgroup{display:grid;gap:10px}
+.rgroup h3{margin:6px 0 0;font:600 calc(13px*var(--u)) var(--font-ui);letter-spacing:.09em;text-transform:uppercase;color:var(--ink-2)}
+.ref-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.rc{background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.rc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.symbtn{border:1px solid var(--rule);background:var(--surface-2);color:var(--ink);border-radius:10px;padding:4px 12px;min-height:calc(44px*var(--k));max-width:100%;font:italic 600 calc(24px*var(--u))/1.2 var(--font-display);cursor:pointer;text-align:left;overflow-wrap:anywhere}
+.symbtn:hover{border-color:var(--accent)}
+.rc-term{font:600 calc(20px*var(--u))/1.25 var(--font-display)}
+.rc-src{flex:none;font:700 calc(12px*var(--u)) var(--font-ui);color:var(--ink-2);background:var(--surface-2);border-radius:6px;padding:2px 7px;white-space:nowrap}
+.rc-txt{margin:0;font-size:calc(15px*var(--u))}
+.rc-ex{margin:0;font:italic calc(15.5px*var(--u)) var(--font-display);color:var(--ink-2);overflow-wrap:anywhere}
+.rc-alt{margin:0;font-size:calc(13.5px*var(--u));color:var(--ink-2)}
+.empty{padding:28px 12px;text-align:center;color:var(--ink-2)}
+
+/* quiz */
+.quiz{max-width:720px;grid-template-columns:minmax(0,1fr)!important;gap:16px}
+.prog{display:flex;gap:4px}
+.prog i{flex:1;height:6px;border-radius:3px;background:var(--rule)}
+.prog i.on{background:var(--accent)}
+.q-n{font-size:calc(13px*var(--u));color:var(--ink-2);font-weight:600}
+.q-t{margin:0;font:600 calc(21px*var(--ul))/1.35 var(--font-display);text-wrap:balance}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;padding:12px 14px;border:1px solid var(--rule);border-radius:12px;background:var(--surface);color:var(--ink);font:500 calc(16px*var(--u))/1.4 var(--font-ui);cursor:pointer;min-height:calc(50px*var(--k))}
+.opt .k{flex:none;width:24px;height:24px;border-radius:50%;border:1px solid var(--rule);display:grid;place-items:center;font-size:calc(12px*var(--u));font-weight:700;color:var(--ink-2)}
+.opt.ok{border-color:var(--good);background:var(--good-soft)}
+.opt.bad{border-color:var(--bad);background:var(--bad-soft)}
+.opt[disabled]{cursor:default}
+.fb{margin:0;padding:12px 14px;border-radius:12px;background:var(--surface-2);font-size:calc(15px*var(--u))}
+.fb b.ok{color:var(--good)} .fb b.bad{color:var(--bad)}
+.btn{align-self:flex-start;border:0;background:var(--accent);color:var(--accent-ink);font:600 calc(15px*var(--u)) var(--font-ui);padding:0 20px;min-height:calc(46px*var(--k));border-radius:12px;cursor:pointer}
+.score{font:600 calc(40px*var(--u))/1 var(--font-display)}
+
+/* pen */
+#ink{position:absolute;left:0;top:0;z-index:5;pointer-events:none}
+body[data-tool="pen"] #ink,body[data-tool="line"] #ink,body[data-tool="eraser"] #ink{pointer-events:auto;touch-action:none;cursor:crosshair}
+body[data-tool="eraser"] #ink{cursor:cell}
+.pen{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;justify-content:center;pointer-events:none;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+.pen-bar{pointer-events:auto;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px;padding:6px;background:var(--surface);border:1px solid var(--rule);border-radius:16px;box-shadow:0 8px 28px rgba(8,16,40,.22)}
+.tool{width:calc(38px*var(--k));height:calc(38px*var(--k));display:grid;place-items:center;border:1px solid transparent;border-radius:10px;background:transparent;color:var(--ink);cursor:pointer;padding:0}
+.tool[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.tool.armed{background:var(--bad);color:#fff}
+.tool .dot{display:block;border-radius:50%;background:currentColor}
+.tool.sw .dot{width:20px;height:20px}
+.tool.sw[aria-pressed="true"]{background:transparent;border-color:var(--ink)}
+.sep{width:1px;height:24px;background:var(--rule);margin:0 3px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:45;max-width:min(92vw,420px);background:var(--ink);color:var(--paper);padding:10px 14px;border-radius:12px;font-size:calc(14px*var(--u));line-height:1.35;text-align:center;pointer-events:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+.ang-f{fill:var(--plane-b);stroke:none}
+.ang-s{fill:none;stroke:var(--edge-b);stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}
+.ln-b{stroke:var(--edge-b)} .ln-c{stroke:var(--edge-c)}
+.lbl-ang{font-size:calc(17px*var(--ul))}
+.brand-t{white-space:normal}
+.legend-g{grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}
+.legend-g b{min-width:0;white-space:normal;flex:none;max-width:45%}
+.tab{max-width:calc(100vw - 32px);white-space:normal;line-height:1.25;padding-block:6px}
+.brand-t,.brand-s,.c-head h2,.c-text,.stmt,.defs li,.sym{min-width:0;overflow-wrap:break-word;hyphens:auto}
+
+.ln-a{stroke:var(--edge-a)}
+.sol-f{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;min-width:0}
+.sol-f>label,.sol-o legend{font-weight:700;font-size:calc(calc(14px*var(--u))*var(--u));color:var(--ink-2)}
+.sol select,.sol input[type=number]{width:100%;min-width:0;min-height:calc(44px*var(--k));border:1px solid var(--rule);border-radius:12px;background:var(--surface);color:var(--ink);font:500 calc(calc(16px*var(--u))*var(--u)) var(--font-ui);padding:0 12px}
+.sol select:focus-visible,.sol input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sol input[aria-invalid="true"]{border-color:var(--edge-b)}
+.sol-par{display:flex;flex-wrap:wrap;gap:10px}
+.sol-n span{white-space:nowrap}.sol select{font-size:calc(calc(14.5px*var(--u))*var(--u))}
+.sol-n{display:flex;align-items:center;gap:8px;flex:1 1 130px;min-width:0;font-weight:700;font-size:calc(calc(15px*var(--u))*var(--u))}
+.sol-hint{color:var(--ink-2);font-size:calc(calc(13px*var(--u))*var(--u));overflow-wrap:anywhere}
+.sol-objs{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:14px}
+.sol-o{flex:1 1 200px;min-width:0;border:1px solid var(--rule);border-radius:12px;padding:8px 12px 12px;display:flex;flex-direction:column;gap:8px}
+.sol-v{display:flex;flex-direction:column;gap:4px;font-size:calc(calc(13px*var(--u))*var(--u));color:var(--ink-2)}
+.sol-ans{display:flex;flex-direction:column;gap:8px;border:1px solid var(--accent);background:var(--accent-soft);border-radius:14px;padding:12px 14px;margin:6px 0 12px}
+.sol-ans small{font-weight:700;color:var(--accent);font-size:calc(calc(13px*var(--u))*var(--u))}
+.sol-res{display:flex;flex-direction:column;gap:2px;min-width:0}
+.sol-res .k{color:var(--ink-2);font-size:calc(calc(14px*var(--u))*var(--u))}
+.sol-res b{font-size:calc(calc(18px*var(--u))*var(--u));overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.sol-res.main b{font-size:calc(calc(24px*var(--u))*var(--u))}
+.sol .proof li{overflow-wrap:anywhere}
+.card.sol{grid-template-columns:minmax(0,1fr)}@media(min-width:820px){.card.sol{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:'ctl fig' 'zone fig';align-items:start}.card.sol>.c-text{grid-area:ctl}.card.sol>.c-fig{grid-area:fig;position:sticky;top:90px}.card.sol>.sol-zone{grid-area:zone}}@media(min-width:1180px){.card.sol{grid-template-columns:minmax(0,.9fr) minmax(0,1fr) minmax(0,1.1fr);grid-template-areas:'ctl fig zone';gap:22px}.sol-zone{position:sticky;top:96px}}.sol-zone{min-width:0;display:flex;flex-direction:column;gap:14px;max-height:calc(100vh - 130px);overflow:auto;overscroll-behavior:contain}.sol-zone .work{margin-top:0;min-height:calc(420px*var(--k));flex:1 0 auto}.work{margin-top:16px;min-height:calc(220px*var(--k));border:2px dashed var(--rule);border-radius:14px;padding:8px 12px}.work small{color:var(--ink-2);font-weight:600}
+.sol-o{flex-direction:row;flex-wrap:wrap}.sol-o legend{flex:none}.sol-v{flex:1 1 90px;min-width:0}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.mt-col{display:flex;flex-direction:column;gap:10px;min-width:0}
+.mt-c{position:relative;display:flex;align-items:center;gap:8px;min-width:0;text-align:left;min-height:calc(56px*var(--k));padding:8px 10px;border:1.5px solid var(--rule);border-radius:12px;background:var(--surface);color:var(--ink);font:500 calc(15px*var(--u)) var(--font-ui);cursor:pointer}
+.mt-c:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mt-c.sel{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent)}
+.mt-c.got{border-color:var(--accent)}
+.mt-c.ok{border-color:var(--edge-c);background:var(--plane-c)}.mt-c.bad{border-color:var(--edge-b);background:var(--plane-b)}
+.mt-n{flex:none;display:grid;place-items:center;width:1.8em;height:1.8em;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:800}
+.mt-t{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.mt-b{flex:none;min-width:1.4em;text-align:center;font-weight:800;color:var(--accent)}
+.mt-m{flex:none;font-style:normal;font-weight:800}
+.m-act{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--rule)}
+.card.match{display:block}
+.m-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.m-head h2{margin:0;font-size:calc(22px*var(--u))}
+.m-cnt{flex:none;padding:4px 12px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:800;font-size:calc(15px*var(--u))}
+.m-help{margin:8px 0 0;color:var(--ink-2);font-size:calc(15px*var(--u))}.card.match .mt{margin-top:14px}
+.m-task{margin-top:14px;border:1px solid var(--rule);border-left:4px solid var(--accent);border-radius:12px;padding:10px 14px;background:var(--surface)}
+.m-task small{color:var(--accent);font-weight:700}.m-task p{margin:4px 0 0;font-size:calc(17px*var(--u));overflow-wrap:anywhere}
+.intro{max-width:none}
+
+.mt-c.img{min-height:calc(130px*var(--k))}
+.mt-img{flex:1 1 auto;min-width:0;display:block}
+.mt-img svg{display:block;width:100%;max-height:calc(150px*var(--k));height:auto}
+.mt-img .lbl{font-size:22px}
+.mt-img .ln{stroke-width:2.2px}.mt-img .ln-accent{stroke-width:3.4px}
+.mt-img .pt{r:3.5px;stroke-width:1.5px}
+.mt-img .ang-s{stroke-width:2.5px}
+.mt-img .pl-a,.mt-img .pl-b,.mt-img .pl-c{stroke-width:4px}
+.mt-img .ln[stroke-dasharray]{stroke-dasharray:6 6;stroke-width:1.6px}
+
+.mt-c.img{flex-wrap:wrap;align-items:flex-start;row-gap:2px}
+.mt-c.img .mt-n,.mt-c.img .mt-b,.mt-c.img .mt-m{order:1}
+.mt-c.img .mt-n{margin-right:auto}
+.mt-c.img .mt-t{order:3;flex:0 0 100%}
+.mt-c.img{min-height:0}
+.mt-img svg{max-height:calc(190px*var(--k))}
+
+.mt.has-img{grid-template-columns:minmax(0,1fr)}.m-head{flex-wrap:wrap}.m-head h2{min-width:0;overflow-wrap:anywhere}
+.mt.has-img .mt-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(calc(150px*var(--k)),1fr));gap:10px}
+.mt.has-img .mt-col:first-child .mt-c{align-content:start}
+.mt.has-img .mt-col:last-child .mt-c{min-height:calc(56px*var(--k))}
+@media(max-width:560px){.mt.has-img .mt-col{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ah{stroke:none}.ah-ink{fill:var(--ink)}.ah-accent{fill:var(--accent)}.ah-faint{fill:var(--ink-2)}.ah-a{fill:var(--edge-a)}.ah-b{fill:var(--edge-b)}.ah-c{fill:var(--edge-c)}
+/* ===== polish: teal-green dark palette, larger text, clearer buttons, smooth effects ===== */
+body{line-height:1.6;font-size:calc(17px*var(--u))}
+.stmt{font-size:calc(18px*var(--u))}
+.tab,.mode,.btn,.seg button,.link-btn,.tool,.mt-c,.opt,.icon-btn,.sol-in,select{transition:background-color .22s ease,color .22s ease,border-color .22s ease,box-shadow .22s ease,transform .18s ease,filter .2s ease}
+.tab{border-width:1.5px;font-weight:700;min-height:calc(46px*var(--k))}
+.tab:hover,.mode:hover,.mt-c:hover,.opt:not([disabled]):hover{border-color:var(--accent);color:var(--ink);transform:translateY(-1px);box-shadow:0 6px 16px rgba(0,0,0,.14)}
+.tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.mode{border-width:1.5px;min-height:calc(42px*var(--k))}
+.mode[aria-pressed="true"]{box-shadow:inset 0 0 0 1px var(--accent)}
+.btn{font-weight:700;min-height:calc(52px*var(--k));padding:0 26px;box-shadow:0 2px 0 rgba(0,0,0,.2),0 8px 20px rgba(0,0,0,.14)}
+.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn:active,.tab:active,.mode:active,.mt-c:active{transform:translateY(1px);filter:none;box-shadow:none}
+.btn.ghost{box-shadow:none;border-width:2px}
+.btn.ghost:hover{border-color:var(--accent);background:var(--accent-soft)}
+.link-btn{font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.seg button{min-height:calc(42px*var(--k))}
+.seg button:hover:not([aria-pressed="true"]){background:var(--accent-soft);color:var(--ink)}
+.card{transition:box-shadow .28s ease,border-color .28s ease}
+.card:hover{box-shadow:0 12px 34px rgba(0,0,0,.16);border-color:var(--accent)}
+.sol-in:focus,select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+:root[data-theme="dark"] .top{background:linear-gradient(180deg,#0a2b29,var(--paper))}
+.mxb{display:flex;flex-direction:column;gap:10px;margin:10px 0 4px;padding:12px 14px;border:1px solid var(--rule);border-radius:12px;background:var(--surface-2);max-width:100%;overflow-x:auto}.mxl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:1.05em;font-variant-numeric:tabular-nums}.mxn{margin:0;font-size:.95em;color:var(--ink-2)}.mx{display:inline-block;padding:2px 8px;border-left:2px solid currentColor;border-right:2px solid currentColor;border-radius:3px}.mx-g{display:grid;gap:3px 16px;text-align:center}.mx-g span{min-width:1.1em}.mx-hl{color:var(--accent);font-weight:800}.mt.has-img .mt-c:not(.img) .mt-t{overflow-wrap:break-word;word-break:normal;hyphens:auto;font-size:.92em}</style>
+
+<div class="app">
+  <header class="top">
+    <div class="wrap top-in">
+      <div class="brand">
+        <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+          <path d="M3 25l9-12h21l-9 12z" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M18 3v31" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="18" cy="19" r="2.6" fill="var(--ink)"/>
+        </svg>
+        <div class="brand-txt"><div class="brand-t" id="bt"></div><div class="brand-s" id="bs"></div></div>
+      </div>
+      <div class="ctrl">
+        <div class="seg" role="group" aria-label="Язык / Тіл">
+          <button type="button" data-lang="ru" aria-pressed="true">РУС</button>
+          <button type="button" data-lang="kk" aria-pressed="false">ҚАЗ</button>
+        </div>
+        <div class="seg" id="sizeSeg" role="group"><button type="button" data-size="0">А</button><button type="button" data-size="1">А+</button><button type="button" data-size="2">А++</button></div>
+        <button type="button" class="icon-btn" id="themeBtn" data-act="theme"></button>
+      </div>
+    </div>
+  </header>
+  <div class="wrap"><nav class="tabs" id="tabs" role="tablist"></nav></div>
+  <div class="wrap">
+    <main class="sheet" id="sheet">
+      <div id="view"></div>
+      <canvas id="ink" aria-hidden="true"></canvas>
+    </main>
+  </div>
+</div>
+<div class="pen" id="penWrap"></div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var LS={
+  get:function(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},
+  set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+};
+var D=Math.PI/180, SUB='₁';
+
+/* ---------- UI strings ---------- */
+var T={
+ru:{sizeGroup:'Размер текста',sizeNames:['Обычный текст','Крупный текст','Очень крупный текст'],title:'Разложение вектора по трём некомпланарным векторам',sub:'Тема 11.4 · базис, разложение вектора, параллелепипед, решатель',
+ tabs:{thm:'Теорема о разложении',box:'В параллелепипеде',app:'Применение',sol:'Задачи',ref:'Справочник',qz:'Тест'},
+ intro:{
+  thm:'Тема 11.4. Три некомпланарных вектора a, b, c образуют базис: любой вектор d пространства единственным образом раскладывается по ним, d = x·a + y·b + z·c. Числа x, y, z называют коэффициентами разложения, или координатами вектора d в базисе a, b, c.',
+  box:'Тема 11.4. Рёбра параллелепипеда, выходящие из одной вершины, — три некомпланарных вектора. Любой вектор, соединяющий две точки параллелепипеда, раскладывается по ним. Выберите вектор и сравните разложение с чертежом.',
+  app:'Тема 11.4. Разложение по базису помогает находить середину отрезка, точку пересечения медиан и точку, делящую отрезок в данном отношении, а также коэффициенты разложения по системе уравнений.',
+  sol:'Решатель: выберите задачу и введите числа. Решатель проверит, образуют ли векторы базис, разложит вектор по базису, выполнит действия над векторами, заданными координатами в базисе, найдёт точку пересечения медиан и точку, делящую отрезок в данном отношении, найдёт диагонали и объём параллелепипеда, покажет решение по шагам и построит чертёж. Или выберите «Задания на соответствие» и соедините пары карточек.',
+  ref:'Обозначения, формулы и термины темы 11.4. Нажмите на знак, чтобы скопировать его в записи.'},
+ notation:'Обозначения',real:'В жизни',proof:'Доказательство',sym:'Запись',more:'Ещё',
+ hint:'Потяните фигуру, чтобы повернуть',reset:'Сбросить вид',
+ qOf:'Вопрос',of:'из',next:'Дальше',finish:'Завершить',result:'Результат',again:'Пройти ещё раз',ok:'Верно.',bad:'Неверно.',
+ r5:'Отлично, тема усвоена.',r3:'Хорошо. Повторите карточки, где были ошибки.',r0:'Вернитесь к карточкам и попробуйте ещё раз.',
+ pen:'Ручка',eraser:'Ластик',c1:'Синяя ручка',c2:'Красная ручка',c3:'Зелёная ручка',size:'Толщина линии',undo:'Отменить последний штрих',
+ clear:'Стереть все записи',clearArmed:'Нажмите ещё раз, чтобы стереть всё',
+ penOn:'Ручка включена: пишите прямо на странице. Чтобы листать, нажмите на ручку ещё раз.',
+ eraserOn:'Ластик: проведите по записи.',cleared:'Записи стёрты',
+ toLight:'Включить светлую тему',toDark:'Включить тёмную тему',penGroup:'Ручка для записей',
+ search:'Найти знак, формулу или термин',all:'Все',empty:'Ничего не найдено',copied:'Скопировано',copyFail:'Не удалось скопировать',
+ cntNames:['вершины','рёбра','грани'],cntLetters:['В','Р','Г'],srcNote:'По учебнику В. А. Смирнова, Е. А. Туякова «Геометрия 10», Мектеп, 2019: тема 11.4.'},
+kk:{sizeGroup:'Мәтін өлшемі',sizeNames:['Қалыпты мәтін','Ірі мәтін','Өте ірі мәтін'],title:'Векторды үш компланар емес вектор бойынша жіктеу',sub:'11.4 тақырып · базис, векторды жіктеу, параллелепипед, шешуші',
+ tabs:{thm:'Жіктеу теоремасы',box:'Параллелепипедте',app:'Қолданылуы',sol:'Есептер',ref:'Анықтама',qz:'Тест'},
+ intro:{
+  thm:'11.4 тақырып. Компланар емес үш a, b, c векторы базис құрайды: кеңістіктің кез келген d векторы олар арқылы жалғыз тәсілмен жіктеледі, d = x·a + y·b + z·c. x, y, z сандарын жіктеу коэффициенттері немесе d векторының a, b, c базисіндегі координаталары деп атайды.',
+  box:'11.4 тақырып. Параллелепипедтің бір төбесінен шығатын қырлары — компланар емес үш вектор. Параллелепипедтің екі нүктесін қосатын кез келген вектор олар арқылы жіктеледі. Векторды таңдап, жіктелуін сызбамен салыстырыңыз.',
+  app:'11.4 тақырып. Базис бойынша жіктеу кесіндінің ортасын, медианалардың қиылысу нүктесін және кесіндіні берілген қатынаста бөлетін нүктені табуға, сондай-ақ жіктеу коэффициенттерін теңдеулер жүйесінен табуға көмектеседі.',
+  sol:'Шешуші: есепті таңдап, сандарды енгізіңіз. Шешуші векторлардың базис құрайтынын тексереді, векторды базис бойынша жіктейді, базистегі координаталарымен берілген векторларға амалдар қолданады, медианалардың қиылысу нүктесін және кесіндіні берілген қатынаста бөлетін нүктені табады, параллелепипедтің диагональдарын және көлемін табады, шешуін қадам-қадаммен көрсетіп, сызба салады. Немесе «Сәйкестендіру тапсырмалары» бөлімінде карточка жұптарын қосыңыз.',
+  ref:'11.4 тақырыптың белгілері, формулалары және терминдері. Жазбаға көшіру үшін белгіні басыңыз.'},
+ notation:'Белгілеулер',real:'Өмірде',proof:'Дәлелдеу',sym:'Жазылуы',more:'Тағы',
+ hint:'Бұру үшін фигураны сүйреңіз',reset:'Көріністі қалпына келтіру',
+ qOf:'Сұрақ',of:'/',next:'Келесі',finish:'Аяқтау',result:'Нәтиже',again:'Қайта өту',ok:'Дұрыс.',bad:'Бұрыс.',
+ r5:'Тамаша, тақырып меңгерілді.',r3:'Жақсы. Қателескен карточкаларды қайталаңыз.',r0:'Карточкаларға оралып, қайта байқап көріңіз.',
+ pen:'Қалам',eraser:'Өшіргіш',c1:'Көк қалам',c2:'Қызыл қалам',c3:'Жасыл қалам',size:'Сызық қалыңдығы',undo:'Соңғы сызықты болдырмау',
+ clear:'Барлық жазбаны өшіру',clearArmed:'Бәрін өшіру үшін қайта басыңыз',
+ penOn:'Қалам қосулы: бетке тікелей жазыңыз. Жылжыту үшін қаламды қайта басыңыз.',
+ eraserOn:'Өшіргіш: жазудың үстінен жүргізіңіз.',cleared:'Жазбалар өшірілді',
+ toLight:'Жарық тақырыпты қосу',toDark:'Қараңғы тақырыпты қосу',penGroup:'Жазба қаламы',
+ search:'Белгіні, формуланы немесе терминді іздеу',all:'Барлығы',empty:'Ештеңе табылмады',copied:'Көшірілді',copyFail:'Көшіру мүмкін болмады',
+ cntNames:['төбелер','қырлар','жақтар'],cntLetters:['Т','К','Ж'],srcNote:'В. А. Смирнов, Е. А. Тұяқов «Геометрия 10» оқулығы бойынша, Мектеп, 2019: 11.4 тақырып.'}
+};
+
+var LEGEND=[
+ ['a, b, c',{ru:'базис: три некомпланарных вектора',kk:'базис: компланар емес үш вектор'}],
+ ['d = x·a + y·b + z·c',{ru:'разложение вектора d по базису',kk:'d векторын базис бойынша жіктеу'}],
+ ['d(x; y; z)',{ru:'координаты вектора d в базисе a, b, c',kk:'d векторының a, b, c базисіндегі координаталары'}],
+ ['AB = a, AD = b, AA₁ = c',{ru:'рёбра параллелепипеда из вершины A',kk:'A төбесінен шығатын параллелепипед қырлары'}],
+ ['Δ ≠ 0',{ru:'определитель не равен нулю: векторы образуют базис',kk:'анықтауыш нөлге тең емес: векторлар базис құрайды'}],
+ ['AC : CB = λ',{ru:'точка C делит отрезок AB в отношении λ',kk:'C нүктесі AB кесіндісін λ қатынасында бөледі'}]
+];
+T.ru.lineTool='Прямая линия';T.ru.lineOn='Прямая линия: проведите от начала до конца. Почти горизонтальная или вертикальная линия выровняется сама.';
+T.kk.lineTool='Түзу сызық';T.kk.lineOn='Түзу сызық: басынан соңына дейін жүргізіңіз. Көлденең немесе тік шамалас сызық өздігінен түзеледі.';
+
+/* ---------- 3D helpers ---------- */
+/* ---------- 3D helpers ---------- */
+function planeAround(th,hx,hs){var s=Math.sin(th),c=Math.cos(th);return [[-hx,-hs*s,-hs*c],[hx,-hs*s,-hs*c],[hx,hs*s,hs*c],[-hx,hs*s,hs*c]];}
+function yShift(pts,dy){return pts.map(function(p){return [p[0],p[1]+dy,p[2]];});}
+function lerp(a,b,t){return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];}
+function pl(pts,col,lab,li){return {k:'plane',pts:pts,col:col,lab:lab,li:li};}
+function ln(a,b,o){var r={k:'line',a:a,b:b,c:'ink',w:2,le:'b',lo:[8,-10]};for(var k in o)r[k]=o[k];return r;}
+function pt(p,lab,o){var r={k:'pt',p:p,lab:lab,o:[9,-9]};for(var k in o)r[k]=o[k];return r;}
+var PH=planeAround(0,1.25,.95);
+var LET='ABCDEFGH';
+
+/* polyhedra */
+function ngon(n,r,y,rot){var a=[],k,t;for(k=0;k<n;k++){t=rot+2*Math.PI*k/n;a.push([r*Math.cos(t),y,r*Math.sin(t)]);}return a;}
+function poly(V,F,names){return {k:'poly',V:V,F:F,names:names};}
+function boxPoly(hx,hy,hz,sx,sz){
+ var b=[[-hx,-hy,hz],[hx,-hy,hz],[hx,-hy,-hz],[-hx,-hy,-hz]],
+     t=b.map(function(q){return [q[0]+sx,hy,q[2]+sz];});
+ return poly(b.concat(t),[[0,1,2,3],[4,5,6,7],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]],
+  ['A','B','C','D','A'+SUB,'B'+SUB,'C'+SUB,'D'+SUB]);
+}
+function tetraPoly(){
+ return poly([[-.75,-.6,.43],[.75,-.6,.43],[0,-.6,-.87],[0,.62,0]],[[0,1,2],[0,1,3],[1,2,3],[2,0,3]],['A','B','C','D']);
+}
+function prismPoly(n,obl){
+ var rot=Math.PI*.75,b=ngon(n,.85,-.65,rot),t=ngon(n,.85,.65,rot).map(function(q){return obl?[q[0]+.5,q[1],q[2]-.25]:q;}),
+     F=[[],[]],names=[],i,j;
+ for(i=0;i<n;i++){F[0].push(i);F[1].push(n+i);names.push(LET[i]);}
+ for(i=0;i<n;i++)names.push(LET[i]+SUB);
+ for(i=0;i<n;i++){j=(i+1)%n;F.push([i,j,n+j,n+i]);}
+ return poly(b.concat(t),F,names);
+}
+function pyramidPoly(n){
+ var b=ngon(n,.95,-.6,Math.PI*.75),F=[[]],names=[],i,j;
+ for(i=0;i<n;i++){F[0].push(i);names.push(LET[i]);}
+ for(i=0;i<n;i++){j=(i+1)%n;F.push([i,j,n]);}
+ names.push('S');
+ return poly(b.concat([[0,.85,0]]),F,names);
+}
+function polyCounts(p){
+ var seen={},e=0;
+ p.F.forEach(function(f){for(var i=0;i<f.length;i++){var a=f[i],b=f[(i+1)%f.length],k=a<b?a+'-'+b:b+'-'+a;if(!seen[k]){seen[k]=1;e++;}}});
+ return [p.V.length,e,p.F.length];
+}
+
+/* ---------- content ---------- */
+var ITEMS={};
+var LIST={thm:['t1','t2','t3'],box:['b1','b2','b3'],app:['a1','a2','a3']};
+/* ---------- vector helpers and angle marks ---------- */
+function vadd(a,b){return [a[0]+b[0],a[1]+b[1],a[2]+b[2]];}
+function vsub(a,b){return [a[0]-b[0],a[1]-b[1],a[2]-b[2]];}
+function vmul(a,k){return [a[0]*k,a[1]*k,a[2]*k];}
+function vdot(a,b){return a[0]*b[0]+a[1]*b[1]+a[2]*b[2];}
+function vcross(a,b){return [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];}
+function vlen(a){return Math.sqrt(vdot(a,a));}
+function vunit(a){var l=vlen(a)||1;return vmul(a,1/l);}
+function angDeg(a,b){var c=vdot(a,b)/(vlen(a)*vlen(b));return Math.acos(Math.max(-1,Math.min(1,c)))/D;}
+function fmtN(x,d){return String(+x.toFixed(d)).replace('.',',');}
+function ang(o,u,w,opt){var r={k:'ang',o:o,u:vunit(u),w:vunit(w),r:.3,sq:false,lab:'',col:'b'};for(var k in opt)r[k]=opt[k];return r;}
+function rightAt(o,u,w,r){return ang(o,u,w,{sq:true,r:r||.16});}
+function dashed(a,b,c){return ln(a,b,{c:c||'faint',d:1,w:1.6});}
+var BIG=planeAround(0,1.5,1.15);
+
+function cubeP(){return boxPoly(.56,.56,.56,0,0);}
+function nmv(P,pair){return P.names[pair[0]]+P.names[pair[1]];}
+function idxOf(P,q){var i;for(i=0;i<P.V.length;i++)if(vlen(vsub(P.V[i],q))<1e-6)return i;return -1;}
+function rayDir(psi){return [Math.cos(psi*D),0,Math.sin(psi*D)];}
+var KS=.95/3;
+function dec1(n){return fmtN(n/10,1);}
+function perpTo(v,e){return vsub(v,vmul(e,vdot(v,e)));}
+function centroid(P,idx){var c=[0,0,0];idx.forEach(function(i){c=vadd(c,P.V[i]);});return vmul(c,1/idx.length);}
+
+/* ================= helpers for coordinate scenes (display x,y,z -> render x,z,y) ================= */
+function A3(p,s){return [p[0]*s,p[2]*s,p[1]*s];}
+function axes3(Lp,Ln,o){
+ o=o||{};
+ var r=[
+  ln([-Ln,0,0],[0,0,0],{c:'faint',d:1,w:1.4}),
+  ln([0,0,-Ln],[0,0,0],{c:'faint',d:1,w:1.4}),
+  ln([0,-Ln,0],[0,0,0],{c:'faint',d:1,w:1.4}),
+  ln([0,0,0],[Lp,0,0],{c:'ink',w:2,arrow:1,lab:'x',le:'b',lo:[13,-3]}),
+  ln([0,0,0],[0,0,Lp],{c:'ink',w:2,arrow:1,lab:'y',le:'b',lo:[-12,9]}),
+  ln([0,0,0],[0,Lp,0],{c:'ink',w:2,arrow:1,lab:'z',le:'b',lo:[11,-6]}),
+  pt([0,0,0],'O',{o:[-13,12]})
+ ];
+ if(o.noO)r.pop();
+ return r;
+}
+function Pn(p,s,lab,o){return pt(A3(p,s),lab,{o:o||[11,-10]});}
+function Sg(p,q,s,c,w,d){return ln(A3(p,s),A3(q,s),{c:c||'accent',w:w||2.4,d:d?1:0});}
+function Ar(p,q,s,c,lab,lo,w){var o={c:c||'accent',w:w||2.6,arrow:1};if(lab){o.lab=lab;o.le='m';o.lt=.5;o.lo=lo||[10,-10];}return ln(A3(p,s),A3(q,s),o);}
+function dropBox(p,s){
+ var x=p[0],y=p[1],z=p[2],o=[];
+ function d(a,b){o.push(dashed(A3(a,s),A3(b,s),'faint'));}
+ d([x,y,z],[x,y,0]);d([x,y,z],[x,0,z]);d([x,y,z],[0,y,z]);
+ d([x,y,0],[x,0,0]);d([x,y,0],[0,y,0]);d([x,0,z],[x,0,0]);d([x,0,z],[0,0,z]);d([0,y,z],[0,y,0]);d([0,y,z],[0,0,z]);
+ return o;
+}
+function coordPlanes(h,lb){
+ return [pl([[-h,0,-h],[h,0,-h],[h,0,h],[-h,0,h]],'a',lb?'Oxy':'',2),
+         pl([[-h,-h,0],[h,-h,0],[h,h,0],[-h,h,0]],'b',lb?'Oxz':'',3),
+         pl([[0,-h,-h],[0,-h,h],[0,h,h],[0,h,-h]],'c',lb?'Oyz':'',1)];
+}
+function vtxt(a){return '('+a.map(function(x){return fmtN(x,2);}).join('; ')+')';}
+function cubeVerts(a){
+ return {D:[0,0,0],C:[a,0,0],A:[0,a,0],B:[a,a,0],D1:[0,0,a],C1:[a,0,a],A1:[0,a,a],B1:[a,a,a]};
+}
+var CUBE_NAMES=['A','B','C','D','A'+SUB,'B'+SUB,'C'+SUB,'D'+SUB],CUBE_KEYS=['A','B','C','D','A1','B1','C1','D1'];
+function boxPolyD(p,q,r,s){
+ var V=CUBE_KEYS.map(function(k){
+  var X={A:[0,q,0],B:[p,q,0],C:[p,0,0],D:[0,0,0],A1:[0,q,r],B1:[p,q,r],C1:[p,0,r],D1:[0,0,r]}[k];
+  return A3(X,s);
+ });
+ return poly(V,[[0,1,2,3],[4,5,6,7],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]],CUBE_NAMES);
+}
+
+/* ================= helpers for 11.4 ================= */
+function two(L,ru,kk){return L==='ru'?ru:kk;}
+function fr(x){
+ if(Math.abs(x)<1e-12)return '0';
+ var d,m,sg=x<0?'−':'',ax=Math.abs(x);
+ for(d=1;d<=24;d++){m=ax*d;if(Math.abs(m-Math.round(m))<1e-9)return sg+(d===1?String(Math.round(m)):Math.round(m)+'/'+d);}
+ return fmtN(x,3);
+}
+function det3(a,b,c){return vdot(a,vcross(b,c));}
+function vtx(a){return '('+a.map(function(x){return fmtN(x,2);}).join('; ')+')';}
+function lin(p,q,s,c,w,d){return ln(A3(p,s),A3(q,s),{c:c||'accent',w:w||2.4,d:d?1:0});}
+function planeQ(P,u,w,k,s,col,lab){
+ /* parallelogram P + (±k)u + (±k)w in display coords */
+ var q=[[-k,-k],[k,-k],[k,k],[-k,k]].map(function(t){return A3(vadd(P,vadd(vmul(u,t[0]),vmul(w,t[1]))),s);});
+ return pl(q,col||'a',lab||'',2);
+}
+function parBox(O,a,b,c,s,col){
+ var V=[],i,j,k,o=[],P,idx=[[0,1],[2,3],[4,5],[6,7],[0,2],[1,3],[4,6],[5,7],[0,4],[1,5],[2,6],[3,7]];
+ for(i=0;i<2;i++)for(j=0;j<2;j++)for(k=0;k<2;k++)V.push(vadd(O,vadd(vmul(a,i),vadd(vmul(b,j),vmul(c,k)))));
+ idx.forEach(function(e){o.push(dashed(A3(V[e[0]],s),A3(V[e[1]],s),col||'faint'));});
+ return o;
+}
+
+
+var BA=[2,0,0],BB=[.6,1.5,0],BC=[.4,.5,1.4];
+function bvx(k){
+ var a=BA,b=BB,c=BC;
+ return {A:[0,0,0],B:a,D:b,C:vadd(a,b),A1:c,B1:vadd(a,c),D1:vadd(b,c),C1:vadd(a,vadd(b,c))}[k];
+}
+function bnm(k){return {A:'A',B:'B',C:'C',D:'D',A1:'A₁',B1:'B₁',C1:'C₁',D1:'D₁'}[k];}
+var BOFF={A:[-14,-8],B:[12,-10],C:[14,-8],D:[-14,-6],A1:[-14,-6],B1:[12,-10],C1:[14,-8],D1:[-14,-6]};
+function boxSc(s,keys){
+ var o=axes3(1.5,.5,{noO:1}).concat(parBox([0,0,0],BA,BB,BC,s));
+ o.push(Ar([0,0,0],BA,s,'a','a',[0,16],2.4),Ar([0,0,0],BB,s,'b','b',[-14,-6],2.4),Ar([0,0,0],BC,s,'c','c',[16,-2],2.4));
+ (keys||['A','B','C','D','A1','B1','C1','D1']).forEach(function(k){o.push(Pn(bvx(k),s,bnm(k),BOFF[k]));});
+ return o;
+}
+var TA=[1.8,.2,0],TB=[.3,1.8,.3],TC=[.2,.2,1.6];
+
+/* ================= tab thm ================= */
+ITEMS.t1={tag:'11.4',
+ title:{ru:'Теорема о разложении вектора по трём некомпланарным векторам',kk:'Векторды компланар емес үш вектор бойынша жіктеу теоремасы'},
+ stmt:{ru:'Если векторы a, b, c некомпланарны, то любой вектор d можно разложить по ним, и притом единственным образом: d = x·a + y·b + z·c. Тройку некомпланарных векторов называют базисом пространства.',
+       kk:'Егер a, b, c векторлары компланар емес болса, кез келген d векторын олар арқылы жіктеуге болады және жалғыз тәсілмен: d = x·a + y·b + z·c. Компланар емес үш векторды кеңістіктің базисі деп атайды.'},
+ defs:{ru:['Числа x, y, z — коэффициенты разложения (координаты вектора d в базисе a, b, c).','Вектор d задаётся тройкой (x; y; z) относительно базиса, пишут d(x; y; z).'],
+       kk:['x, y, z сандары — жіктеу коэффициенттері (d векторының a, b, c базисіндегі координаталары).','d векторы базиске қатысты (x; y; z) үштігімен беріледі, d(x; y; z) деп жазады.']},
+ sym:{ru:'d = x·a + y·b + z·c',kk:'d = x·a + y·b + z·c'},
+ extra:{ru:'Если базис другой, то и коэффициенты другие: вектор d(5; 4; 3) в базисе i, j, k имеет координаты (5; 4; 3), а в базисе a(1; 1; 0), b(1; 0; 1), c(0; 1; 1) — координаты (3; 2; 1).',kk:'Базис басқа болса, коэффициенттер де басқа болады: d(5; 4; 3) векторының i, j, k базисіндегі координаталары (5; 4; 3), ал a(1; 1; 0), b(1; 0; 1), c(0; 1; 1) базисінде (3; 2; 1).'},
+ real:{ru:'Адрес в здании: сколько шагов вдоль коридора, поперёк и вверх по лестнице. Три независимых направления определяют любое место в пространстве.',kk:'Ғимараттағы мекенжай: дәліз бойымен, көлденеңінен және баспалдақпен жоғары қанша қадам. Үш тәуелсіз бағыт кеңістіктегі кез келген орынды анықтайды.'},
+ proof:[
+  {ru:'Отложим a, b, c, d от одной точки O. Через конец вектора d проведём плоскости, параллельные плоскостям пар векторов (b, c), (a, c), (a, b).',kk:'a, b, c, d векторларын O нүктесінен саламыз. d векторының ұшы арқылы (b, c), (a, c), (a, b) жұптарының жазықтықтарына параллель жазықтықтар жүргіземіз.'},
+  {ru:'Эти плоскости вместе с плоскостями векторов образуют параллелепипед, рёбра которого лежат на прямых векторов a, b, c, а d — его диагональ.',kk:'Бұл жазықтықтар векторлардың жазықтықтарымен бірге параллелепипед құрайды: оның қырлары a, b, c векторларының түзулерінде жатады, ал d — оның диагоналі.'},
+  {ru:'Рёбра параллелепипеда равны x·a, y·b, z·c, поэтому по правилу параллелепипеда d = x·a + y·b + z·c.',kk:'Параллелепипед қырлары x·a, y·b, z·c векторларына тең, сондықтан параллелепипед ережесі бойынша d = x·a + y·b + z·c.'}],
+ def:'p1',v0:{yaw:-.5,pitch:.4},
+ modes:[{id:'p1',ru:'y = 1, z = 1',kk:'y = 1, z = 1',cap:null},{id:'p2',ru:'y = 2, z = −1',kk:'y = 2, z = −1',cap:null}],
+ slider:{min:-10,max:20,def:10,sym:'x',unit:'',fmt:dec1},
+ dyn:function(v,L){
+  var x=v.n/10,y=v.mode==='p1'?1:2,z=v.mode==='p1'?1:-1,d=vadd(vmul(TA,x),vadd(vmul(TB,y),vmul(TC,z)));
+  return 'd = '+fmtN(x,1)+'·a + '+y+'·b + '+(z<0?'('+z+')':z)+'·c = '+vtx(d)+two(L,'. Коэффициенты определены единственным образом.','. Коэффициенттер бір мәнді анықталған.');
+ },
+ build:function(m,v){
+  var s=.45,x=v.n/10,y=m==='p1'?1:2,z=m==='p1'?1:-1,O=[0,0,0],xa=vmul(TA,x),yb=vmul(TB,y),zc=vmul(TC,z),p2=vadd(xa,yb),d=vadd(p2,zc);
+  return axes3(1.5,.5).concat(parBox(O,xa,yb,zc,s),[Ar(O,TA,s,'a','a',[0,16],2.2),Ar(O,TB,s,'b','b',[-14,-6],2.2),Ar(O,TC,s,'c','c',[-14,-4],2.2),
+   Ar(O,d,s,'accent','d',[14,-8],3.4),Pn(d,s,'D',[12,-10])]);
+ }};
+
+ITEMS.t2={tag:'11.4',
+ title:{ru:'Действия над векторами в базисе',kk:'Базистегі векторларға амалдар'},
+ stmt:{ru:'Если векторы заданы координатами в одном и том же базисе a, b, c, то действия над ними выполняются покоординатно: при сложении координаты складываются, при умножении на число λ — умножаются на λ.',
+       kk:'Егер векторлар бір базисте (a, b, c) координаталарымен берілсе, олармен амалдар координаталары бойынша орындалады: қосқанда координаталары қосылады, λ санына көбейткенде λ-ға көбейтіледі.'},
+ defs:{ru:['Если p(x₁; y₁; z₁), q(x₂; y₂; z₂), то p + q = (x₁ + x₂; y₁ + y₂; z₁ + z₂).','λ·p = (λx₁; λy₁; λz₁).','Векторы равны тогда и только тогда, когда равны их координаты в одном базисе.'],
+       kk:['p(x₁; y₁; z₁), q(x₂; y₂; z₂) болса, p + q = (x₁ + x₂; y₁ + y₂; z₁ + z₂).','λ·p = (λx₁; λy₁; λz₁).','Векторлар бір базисте координаталары тең болғанда ғана тең.']},
+ sym:{ru:'p + q = (x₁+x₂; y₁+y₂; z₁+z₂),  λ·p = (λx₁; λy₁; λz₁)',kk:'p + q = (x₁+x₂; y₁+y₂; z₁+z₂),  λ·p = (λx₁; λy₁; λz₁)'},
+ extra:{ru:'Пример: p(2; 1; 1), q(1; −1; 2). Тогда p + q = (3; 0; 3), p − q = (1; 2; −1), 2p = (4; 2; 2).',kk:'Мысал: p(2; 1; 1), q(1; −1; 2). Сонда p + q = (3; 0; 3), p − q = (1; 2; −1), 2p = (4; 2; 2).'},
+ real:{ru:'Маршрут из двух перемещений в одних и тех же направлениях (север, восток, вверх): шаги по каждому направлению просто складывают.',kk:'Бірдей бағыттардағы (солтүстік, шығыс, жоғары) екі орын ауыстырудан тұратын маршрут: әр бағыт бойынша қадамдар жай қосылады.'},
+ def:'sum',v0:{yaw:-.5,pitch:.4},
+ modes:[{id:'sum',ru:'p + λ·q',kk:'p + λ·q',cap:null},{id:'mul',ru:'λ·p',kk:'λ·p',cap:null}],
+ slider:{min:-20,max:30,def:10,sym:'λ',unit:'',fmt:dec1},
+ dyn:function(v,L){
+  var l=v.n/10,p=[2,1,1],q=[1,-1,2];
+  if(v.mode==='mul')return 'p(2; 1; 1): λ·p = '+vtx(vmul(p,l))+'.';
+  return 'p(2; 1; 1), q(1; −1; 2): p + λ·q = '+vtx(vadd(p,vmul(q,l)))+two(L,' (λ = '+fmtN(l,1)+').',' (λ = '+fmtN(l,1)+').');
+ },
+ build:function(m,v){
+  var s=.26,l=v.n/10,p=[2,1,1],q=[1,-1,2],w=function(c){return vadd(vmul(TA,c[0]),vadd(vmul(TB,c[1]),vmul(TC,c[2])));},O=[0,0,0],o=axes3(1.5,.5);
+  o=o.concat([Ar(O,TA,s,'a','a',[0,16],2),Ar(O,TB,s,'b','b',[-14,-6],2),Ar(O,TC,s,'c','c',[-14,-4],2)]);
+  if(m==='mul')return o.concat([Ar(O,w(p),s,'a','p',[-14,-6],2.6),Ar(O,w(vmul(p,l)),s,'accent','λp',[14,-8],3.4)]);
+  var pe=w(p),qe=w(vmul(q,l)),se=vadd(pe,qe);
+  return o.concat([Ar(O,pe,s,'a','p',[-14,-6],2.6),Ar(pe,se,s,'b','λq',[14,-6],2.6),Ar(O,se,s,'accent','p+λq',[-30,-12],3.4)]);
+ }};
+
+ITEMS.t3={tag:'11.4',
+ title:{ru:'Координатные векторы i, j, k как базис',kk:'i, j, k координаталық векторлары базис ретінде'},
+ stmt:{ru:'Координатные векторы i(1; 0; 0), j(0; 1; 0), k(0; 0; 1) некомпланарны и образуют базис. Разложение по нему — это координаты: d(x; y; z) = x·i + y·j + z·k. Это частный случай теоремы о разложении.',
+       kk:'i(1; 0; 0), j(0; 1; 0), k(0; 0; 1) координаталық векторлары компланар емес және базис құрайды. Олар бойынша жіктеу — координаталар: d(x; y; z) = x·i + y·j + z·k. Бұл жіктеу теоремасының дербес жағдайы.'},
+ defs:{ru:['Векторы i, j, k единичные и попарно перпендикулярны.','Координаты точки A(x; y; z) совпадают с координатами вектора OA в базисе i, j, k.'],
+       kk:['i, j, k векторлары бірлік және өзара перпендикуляр.','A(x; y; z) нүктесінің координаталары OA векторының i, j, k базисіндегі координаталарымен сәйкес келеді.']},
+ sym:{ru:'d(x; y; z) = x·i + y·j + z·k',kk:'d(x; y; z) = x·i + y·j + z·k'},
+ extra:{ru:'Пример: d(2; 3; 1) = 2i + 3j + k. Длина вектора |d| = √(4 + 9 + 1) = √14.',kk:'Мысал: d(2; 3; 1) = 2i + 3j + k. Вектордың ұзындығы |d| = √(4 + 9 + 1) = √14.'},
+ real:{ru:'Положение дрона: x метров на восток, y метров на север, z метров вверх. Эти три числа — координаты вектора в базисе i, j, k.',kk:'Дронның орны: шығысқа x метр, солтүстікке y метр, жоғарыға z метр. Бұл үш сан — вектордың i, j, k базисіндегі координаталары.'},
+ def:'v',v0:{yaw:-.35,pitch:.35},
+ modes:[{id:'v',ru:'d = x·i + y·j + 3·k',kk:'d = x·i + y·j + 3·k',cap:null}],
+ slider:{min:0,max:40,def:20,sym:'x',unit:'',fmt:dec1},
+ dyn:function(v,L){
+  var x=v.n/10;
+  return 'd = '+fmtN(x,1)+'·i + 2·j + 3·k = '+vtx([x,2,3])+', |d| = √('+fmtN(x*x,2)+' + 4 + 9) = '+fmtN(Math.sqrt(x*x+13),2)+'.';
+ },
+ build:function(m,v){
+  var s=.3,x=v.n/10,d=[x,2,3],O=[0,0,0];
+  return axes3(1.5,.7).concat(dropBox(d,s),[Ar(O,[1,0,0],s*1.5,'a','i',[0,16],2.6),Ar(O,[0,1,0],s*1.5,'b','j',[-14,-4],2.6),Ar(O,[0,0,1],s*1.5,'c','k',[-14,-4],2.6),Ar(O,d,s,'accent','d',[14,-8],3.4),Pn(d,s,'D',[12,-10])]);
+ }};
+
+/* ================= tab box ================= */
+ITEMS.b1={tag:'11.4',
+ title:{ru:'Разложение диагоналей параллелепипеда',kk:'Параллелепипед диагональдарын жіктеу'},
+ stmt:{ru:'Пусть в параллелепипеде ABCDA₁B₁C₁D₁ AB = a, AD = b, AA₁ = c. Эти векторы некомпланарны, поэтому любой вектор с концами в вершинах параллелепипеда раскладывается по ним.',
+       kk:'ABCDA₁B₁C₁D₁ параллелепипедінде AB = a, AD = b, AA₁ = c болсын. Бұл векторлар компланар емес, сондықтан ұштары параллелепипед төбелерінде болатын кез келген вектор олар бойынша жіктеледі.'},
+ defs:{ru:['AC = a + b (диагональ основания), AC₁ = a + b + c (диагональ параллелепипеда).','Противоположные рёбра равны: DC = AB = a, A₁B₁ = a, BC = AD = b, CC₁ = AA₁ = c.'],
+       kk:['AC = a + b (табан диагоналі), AC₁ = a + b + c (параллелепипед диагоналі).','Қарама-қарсы қырлар тең: DC = AB = a, A₁B₁ = a, BC = AD = b, CC₁ = AA₁ = c.']},
+ sym:{ru:'AC₁ = a + b + c,  A₁C = a + b − c,  BD₁ = −a + b + c,  DB₁ = a − b + c',kk:'AC₁ = a + b + c,  A₁C = a + b − c,  BD₁ = −a + b + c,  DB₁ = a − b + c'},
+ extra:{ru:'Чтобы разложить вектор, идут от начала к концу по рёбрам и записывают, какие векторы и с каким знаком встретились: идём вдоль ребра по направлению a — пишем +a, против — пишем −a.',kk:'Векторды жіктеу үшін басынан ұшына қарай қырлар бойымен жүріп, қандай векторлар қандай таңбамен кездескенін жазады: a бағытымен жүрсек +a, қарсы жүрсек −a деп жазамыз.'},
+ real:{ru:'Диагональ комнаты от одного угла до противоположного — это сумма трёх перемещений: вдоль длины, ширины и высоты.',kk:'Бөлменің бір бұрышынан қарсы бұрышына дейінгі диагональ — үш орын ауыстырудың қосындысы: ұзындығы, ені және биіктігі бойынша.'},
+ proof:[
+  {ru:'AC = AB + BC = a + b (правило треугольника в основании; BC = AD = b).',kk:'AC = AB + BC = a + b (табандағы үшбұрыш ережесі; BC = AD = b).'},
+  {ru:'AC₁ = AC + CC₁ = a + b + c (CC₁ = AA₁ = c).',kk:'AC₁ = AC + CC₁ = a + b + c (CC₁ = AA₁ = c).'},
+  {ru:'A₁C = A₁A + AC = −c + a + b. Аналогично BD₁ = BA + AD + DD₁ = −a + b + c, DB₁ = DA + AB + BB₁ = −b + a + c.',kk:'A₁C = A₁A + AC = −c + a + b. Осылайша BD₁ = BA + AD + DD₁ = −a + b + c, DB₁ = DA + AB + BB₁ = −b + a + c.'}],
+ def:'C1',v0:{yaw:-.5,pitch:.4},
+ modes:[{id:'C1',ru:'AC₁',kk:'AC₁',cap:null},{id:'A1C',ru:'A₁C',kk:'A₁C',cap:null},{id:'BD1',ru:'BD₁',kk:'BD₁',cap:null},{id:'DB1',ru:'DB₁',kk:'DB₁',cap:null}],
+ dyn:function(v,L){
+  return {C1:'AC₁ = a + b + c',A1C:'A₁C = a + b − c',BD1:'BD₁ = −a + b + c',DB1:'DB₁ = a − b + c'}[v.mode]+two(L,'. Вектор идёт по рёбрам от начала к концу.','. Вектор қырлар бойымен басынан ұшына қарай жүреді.');
+ },
+ build:function(m,v){
+  var s=.5,P={C1:['A','C1'],A1C:['A1','C'],BD1:['B','D1'],DB1:['D','B1']}[m];
+  return boxSc(s).concat([Ar(bvx(P[0]),bvx(P[1]),s,'accent','',null,3.6)]);
+ }};
+
+ITEMS.b2={tag:'11.4',
+ title:{ru:'Центр параллелепипеда и точка на ребре',kk:'Параллелепипедтің центрі және қырдағы нүкте'},
+ stmt:{ru:'Диагонали параллелепипеда пересекаются в точке O и делятся ею пополам. Поэтому AO = ½·AC₁ = ½·(a + b + c). Если точка P лежит на ребре CC₁ и CP = t·CC₁, то AP = a + b + t·c.',
+       kk:'Параллелепипедтің диагональдары O нүктесінде қиылысып, одан тең бөлінеді. Сондықтан AO = ½·AC₁ = ½·(a + b + c). P нүктесі CC₁ қырында жатып, CP = t·CC₁ болса, AP = a + b + t·c.'},
+ defs:{ru:['Середина ребра CC₁ (t = ½): AM = a + b + ½·c.','Середина ребра B₁C₁: AN = a + ½·b + c.'],
+       kk:['CC₁ қырының ортасы (t = ½): AM = a + b + ½·c.','B₁C₁ қырының ортасы: AN = a + ½·b + c.']},
+ sym:{ru:'AO = ½(a + b + c),  AP = a + b + t·c',kk:'AO = ½(a + b + c),  AP = a + b + t·c'},
+ extra:{ru:'Пример: a, b, c — рёбра куба с ребром 1. Тогда AO = ½(a + b + c), |AO| = ½·√3.',kk:'Мысал: a, b, c — қыры 1-ге тең кубтың қырлары. Сонда AO = ½(a + b + c), |AO| = ½·√3.'},
+ real:{ru:'Центр комнаты: в середине между полом и потолком и между противоположными стенами — половина каждого из трёх измерений.',kk:'Бөлменің центрі: еден мен төбенің және қарама-қарсы қабырғалардың ортасында — үш өлшемнің әрқайсысының жартысы.'},
+ def:'O',v0:{yaw:-.5,pitch:.4},
+ modes:[{id:'O',ru:'Центр O',kk:'Центр O',cap:null},{id:'P',ru:'Точка P на CC₁',kk:'CC₁ қырындағы P нүктесі',cap:null}],
+ slider:{min:0,max:10,def:5,sym:'t',unit:'',fmt:dec1},
+ dyn:function(v,L){
+  if(v.mode==='O')return 'AO = ½·AC₁ = ½·a + ½·b + ½·c'+two(L,'. Центр делит диагональ пополам.','. Центр диагональді тең бөледі.');
+  var t=v.n/10;
+  return 'CP = '+fmtN(t,1)+'·CC₁: AP = a + b + '+fmtN(t,1)+'·c'+(t===0?two(L,' (P = C).',' (P = C).'):(t===1?two(L,' (P = C₁).',' (P = C₁).'):'.'));
+ },
+ build:function(m,v){
+  var s=.5,o=boxSc(s,['A','B','C','D','A1','B1','C1','D1']),a=BA,b=BB,c=BC;
+  if(m==='O'){
+   var O=vmul(vadd(a,vadd(b,c)),.5);
+   return o.concat([Ar([0,0,0],O,s,'accent','',null,3.4),dashed(A3(bvx('B'),s),A3(bvx('D1'),s),'c'),Pn(O,s,'O',[14,6])]);
+  }
+  var t=v.n/10,Pp=vadd(vadd(a,b),vmul(c,t));
+  return o.concat([Ar([0,0,0],Pp,s,'accent','',null,3.4),Pn(Pp,s,'P',[14,6])]);
+ }};
+
+ITEMS.b3={tag:'11.4',
+ title:{ru:'Разложение вектора PQ',kk:'PQ векторын жіктеу'},
+ stmt:{ru:'Чтобы разложить вектор с концами в двух точках, выражают каждую точку через вершину A: PQ = AQ − AP. Пусть P лежит на ребре BB₁, BP = t·BB₁, а Q — середина A₁C₁. Тогда AP = a + t·c, AQ = ½·a + ½·b + c и PQ = −½·a + ½·b + (1 − t)·c.',
+       kk:'Екі нүктедегі ұштары бар векторды жіктеу үшін әр нүктені A төбесі арқылы өрнектейді: PQ = AQ − AP. P нүктесі BB₁ қырында жатсын, BP = t·BB₁, ал Q — A₁C₁ кесіндісінің ортасы. Сонда AP = a + t·c, AQ = ½·a + ½·b + c және PQ = −½·a + ½·b + (1 − t)·c.'},
+ defs:{ru:['AQ = AA₁ + A₁Q = c + ½·A₁C₁ = c + ½·(a + b).','Коэффициенты при a, b, c определены единственным образом.'],
+       kk:['AQ = AA₁ + A₁Q = c + ½·A₁C₁ = c + ½·(a + b).','a, b, c алдындағы коэффициенттер бір мәнді анықталған.']},
+ sym:{ru:'PQ = AQ − AP = −½a + ½b + (1 − t)c',kk:'PQ = AQ − AP = −½a + ½b + (1 − t)c'},
+ extra:{ru:'При t = 1 точка P совпадает с B₁, и PQ = B₁Q = −½·a + ½·b: вектор лежит в плоскости верхней грани.',kk:'t = 1 болса, P нүктесі B₁ нүктесімен беттеседі және PQ = B₁Q = −½·a + ½·b: вектор жоғарғы жақтың жазықтығында жатады.'},
+ real:{ru:'Дрон летит от точки на ребре крыши к центру соседней грани: маршрут описывают тремя числами — по ширине, длине и высоте.',kk:'Дрон шатыр қырындағы нүктеден көрші жақтың центріне ұшады: маршрутты үш сан арқылы сипаттайды — ені, ұзындығы және биіктігі бойынша.'},
+ def:'v',v0:{yaw:-.5,pitch:.4},
+ modes:[{id:'v',ru:'Вектор PQ',kk:'PQ векторы',cap:null}],
+ slider:{min:0,max:10,def:3,sym:'t',unit:'',fmt:dec1},
+ dyn:function(v,L){
+  var t=v.n/10;
+  return 'AP = a + '+fmtN(t,1)+'·c, AQ = ½a + ½b + c: PQ = −½·a + ½·b + '+fmtN(1-t,1)+'·c.';
+ },
+ build:function(m,v){
+  var s=.5,t=v.n/10,Pp=vadd(BA,vmul(BC,t)),Q=vadd(vmul(vadd(BA,BB),.5),BC);
+  return boxSc(s,['A','B','C','D','A1','B1','C1','D1']).concat([Ar(Pp,Q,s,'accent','',null,3.4),Pn(Pp,s,'P',[14,6]),Pn(Q,s,'Q',[-12,-12])]);
+ }};
+
+/* ================= tab app ================= */
+var TT=[[2,0,0],[.6,1.6,0],[.4,.5,1.5]];
+ITEMS.a1={tag:'11.4',
+ title:{ru:'Центроид треугольника и тетраэдра',kk:'Үшбұрыш пен тетраэдрдің центроиды'},
+ stmt:{ru:'Пусть в тетраэдре DABC DA = a, DB = b, DC = c. Середина K ребра AB: DK = ½·(a + b). Точка M пересечения медиан грани ABC: DM = ⅓·(a + b + c).',
+       kk:'DABC тетраэдрінде DA = a, DB = b, DC = c болсын. AB қырының ортасы K: DK = ½·(a + b). ABC жағы медианаларының қиылысу нүктесі M: DM = ⅓·(a + b + c).'},
+ defs:{ru:['Для любой точки O и точки M — пересечения медиан треугольника ABC: OM = ⅓·(OA + OB + OC).','Медиана делится точкой пересечения в отношении 2 : 1, считая от вершины.'],
+       kk:['Кез келген O нүктесі және ABC үшбұрышы медианаларының қиылысу нүктесі M үшін: OM = ⅓·(OA + OB + OC).','Медиана қиылысу нүктесінде төбеден бастап есептегенде 2 : 1 қатынасында бөлінеді.']},
+ sym:{ru:'DK = ½(a + b),  DM = ⅓(a + b + c)',kk:'DK = ½(a + b),  DM = ⅓(a + b + c)'},
+ extra:{ru:'Пример: A(3; 0; 0), B(0; 3; 0), C(0; 0; 3), D — начало координат. Тогда M(1; 1; 1), DM = ⅓·(3; 3; 3).',kk:'Мысал: A(3; 0; 0), B(0; 3; 0), C(0; 0; 3), D — координаталар басы. Сонда M(1; 1; 1), DM = ⅓·(3; 3; 3).'},
+ real:{ru:'Треугольная пластина из однородного материала удерживается на острие в точке пересечения медиан — это её центр тяжести.',kk:'Біртекті материалдан жасалған үшбұрышты пластина медианалардың қиылысу нүктесінде ұшқа тіреледі — бұл оның ауырлық центрі.'},
+ proof:[
+  {ru:'Пусть K — середина BC. Тогда AK = ½·(AB + AC) (правило параллелограмма).',kk:'K — BC ортасы болсын. Сонда AK = ½·(AB + AC) (параллелограмм ережесі).'},
+  {ru:'Точка M на медиане AK, AM = ⅔·AK. Поэтому OM = OA + ⅔·AK = OA + ⅓·(AB + AC) = OA + ⅓·(OB − OA + OC − OA).',kk:'M нүктесі AK медианасында жатыр, AM = ⅔·AK. Сондықтан OM = OA + ⅔·AK = OA + ⅓·(AB + AC) = OA + ⅓·(OB − OA + OC − OA).'},
+  {ru:'Раскрывая скобки, получаем OM = ⅓·(OA + OB + OC).',kk:'Жақшаны ашып, OM = ⅓·(OA + OB + OC) аламыз.'}],
+ def:'M',v0:{yaw:-.5,pitch:.4},
+ modes:[{id:'M',ru:'Центроид M грани ABC',kk:'ABC жағының центроиды M',cap:null},{id:'K',ru:'Середина K ребра AB',kk:'AB қырының ортасы K',cap:null}],
+ dyn:function(v,L){
+  return v.mode==='M'?'DM = ⅓·(a + b + c)'+two(L,'. M — точка пересечения медиан треугольника ABC.','. M — ABC үшбұрышы медианаларының қиылысу нүктесі.'):'DK = ½·(a + b)'+two(L,'. K — середина ребра AB.','. K — AB қырының ортасы.');
+ },
+ build:function(m,v){
+  var s=.5,D=[0,0,0],a=TT[0],b=TT[1],c=TT[2],M=vmul(vadd(a,vadd(b,c)),1/3),K=vmul(vadd(a,b),.5),o=axes3(1.5,.4,{noO:1});
+  o=o.concat([lin(a,b,s,'faint',1.8),lin(b,c,s,'faint',1.8),lin(c,a,s,'faint',1.8),Ar(D,a,s,'a','a',[0,16],2.4),Ar(D,b,s,'b','b',[-14,-6],2.4),Ar(D,c,s,'c','c',[-14,-4],2.4),
+   Pn(D,s,'D',[-14,10]),Pn(a,s,'A',[12,-10]),Pn(b,s,'B',[-12,-10]),Pn(c,s,'C',[12,-10])]);
+  if(m==='M')return o.concat([lin(a,vmul(vadd(b,c),.5),s,'faint',1.4,1),Ar(D,M,s,'accent','',null,3.4),Pn(M,s,'M',[14,8])]);
+  return o.concat([Ar(D,K,s,'accent','',null,3.4),Pn(K,s,'K',[14,8])]);
+ }};
+
+ITEMS.a2={tag:'11.4',
+ title:{ru:'Деление отрезка в данном отношении',kk:'Кесіндіні берілген қатынаста бөлу'},
+ stmt:{ru:'Если точка C лежит на отрезке AB и AC : CB = λ, то для любой точки O выполняется OC = 1/(1 + λ)·OA + λ/(1 + λ)·OB. В координатах: x_C = (x_A + λ·x_B)/(1 + λ), так же для y и z.',
+       kk:'C нүктесі AB кесіндісінде жатып, AC : CB = λ болса, кез келген O нүктесі үшін OC = 1/(1 + λ)·OA + λ/(1 + λ)·OB. Координаталарда: x_C = (x_A + λ·x_B)/(1 + λ), y және z үшін де осылай.'},
+ defs:{ru:['При λ = 1 получаем середину отрезка: OC = ½·(OA + OB).','Сумма коэффициентов 1/(1 + λ) + λ/(1 + λ) равна 1.'],
+       kk:['λ = 1 болса, кесіндінің ортасын аламыз: OC = ½·(OA + OB).','1/(1 + λ) + λ/(1 + λ) коэффициенттерінің қосындысы 1-ге тең.']},
+ sym:{ru:'OC = (OA + λ·OB) / (1 + λ)',kk:'OC = (OA + λ·OB) / (1 + λ)'},
+ extra:{ru:'Пример: A(0; 0; 0), B(6; 6; 6), AC : CB = 2. Тогда C = (A + 2B)/3 = (4; 4; 4).',kk:'Мысал: A(0; 0; 0), B(6; 6; 6), AC : CB = 2. Сонда C = (A + 2B)/3 = (4; 4; 4).'},
+ proof:[
+  {ru:'Так как AC : CB = λ, то AC = λ/(1 + λ)·AB.',kk:'AC : CB = λ болғандықтан, AC = λ/(1 + λ)·AB.'},
+  {ru:'OC = OA + AC = OA + λ/(1 + λ)·(OB − OA).',kk:'OC = OA + AC = OA + λ/(1 + λ)·(OB − OA).'},
+  {ru:'Приводя подобные, получаем OC = 1/(1 + λ)·OA + λ/(1 + λ)·OB.',kk:'Ұқсас мүшелерді біріктіріп, OC = 1/(1 + λ)·OA + λ/(1 + λ)·OB аламыз.'}],
+ real:{ru:'Метка на верёвке на расстоянии, составляющем долю λ/(1 + λ) её длины, от начала.',kk:'Арқанның басынан оның ұзындығының λ/(1 + λ) бөлігіндей қашықтықтағы белгі.'},
+ def:'v',v0:{yaw:-.5,pitch:.4},
+ modes:[{id:'v',ru:'Точка C на отрезке AB',kk:'AB кесіндісіндегі C нүктесі',cap:null}],
+ slider:{min:2,max:50,def:20,sym:'λ',unit:'',fmt:dec1},
+ dyn:function(v,L){
+  var l=v.n/10,c1=1/(1+l),c2=l/(1+l);
+  return 'AC : CB = '+fmtN(l,1)+': OC = '+fmtN(c1,2)+'·OA + '+fmtN(c2,2)+'·OB'+two(L,' (сумма коэффициентов 1).',' (коэффициенттер қосындысы 1).');
+ },
+ build:function(m,v){
+  var s=.45,l=v.n/10,A=[1.8,.4,.3],B=[.4,1.8,1.5],C=vmul(vadd(A,vmul(B,l)),1/(1+l)),O=[0,0,0];
+  return axes3(1.5,.5).concat([Ar(O,A,s,'a','a',[-12,-8],2.2),Ar(O,B,s,'b','b',[-12,-8],2.2),lin(A,B,s,'faint',2.2),Ar(O,C,s,'accent','c',[14,-8],3.2),Pn(A,s,'A',[12,-10]),Pn(B,s,'B',[-12,-10]),Pn(C,s,'C',[14,6])]);
+ }};
+
+ITEMS.a3={tag:'11.4',
+ title:{ru:'Как найти коэффициенты разложения',kk:'Жіктеу коэффициенттерін қалай табады'},
+ stmt:{ru:'Чтобы разложить d по a, b, c, записывают равенство d = x·a + y·b + z·c покоординатно. Получается система трёх линейных уравнений с неизвестными x, y, z. Если векторы a, b, c некомпланарны (Δ ≠ 0), система имеет единственное решение.',
+       kk:'d векторын a, b, c бойынша жіктеу үшін d = x·a + y·b + z·c теңдігін координаталар бойынша жазады. x, y, z белгісіздері бар үш сызықтық теңдеуден тұратын жүйе шығады. a, b, c векторлары компланар емес болса (Δ ≠ 0), жүйенің жалғыз шешімі бар.'},
+ defs:{ru:['Если Δ = 0, векторы компланарны: разложение либо не существует, либо не единственно.','Систему решают подстановкой, сложением или по формулам Крамера: x = Δ₁/Δ, y = Δ₂/Δ, z = Δ₃/Δ.'],
+       kk:['Δ = 0 болса, векторлар компланар: жіктеу не жоқ, не жалғыз емес.','Жүйені алмастыру, қосу немесе Крамер формулалары бойынша шешеді: x = Δ₁/Δ, y = Δ₂/Δ, z = Δ₃/Δ.']},
+ sym:{ru:'x·a + y·b + z·c = d  ⇒  система 3×3',kk:'x·a + y·b + z·c = d  ⇒  3×3 жүйе'},
+ extra:{ru:'Пример: a(1; 1; 0), b(1; 0; 1), c(0; 1; 1), d(5; 4; 3). Система x + y = 5, x + z = 4, y + z = 3. Сложив все три уравнения, получаем x + y + z = 6, откуда z = 1, y = 2, x = 3.',kk:'Мысал: a(1; 1; 0), b(1; 0; 1), c(0; 1; 1), d(5; 4; 3). x + y = 5, x + z = 4, y + z = 3 жүйесі. Үш теңдеуді қосып, x + y + z = 6 аламыз, осыдан z = 1, y = 2, x = 3.'},
+ real:{ru:'Рецепт из трёх ингредиентов: нужно подобрать их доли так, чтобы получить заданный состав. Это система уравнений на доли.',kk:'Үш ингредиенттен тұратын рецепт: берілген құрамды алу үшін олардың үлестерін таңдау керек. Бұл үлестерге арналған теңдеулер жүйесі.'},
+ def:'v',v0:{yaw:-.5,pitch:.4},
+ modes:[{id:'v',ru:'d = k·(5; 4; 3)',kk:'d = k·(5; 4; 3)',cap:null}],
+ slider:{min:0,max:15,def:10,sym:'k',unit:'',fmt:dec1},
+ dyn:function(v,L){
+  var k=v.n/10;
+  return 'a(1; 1; 0), b(1; 0; 1), c(0; 1; 1), d = '+fmtN(k,1)+'·(5; 4; 3): x = '+fmtN(3*k,2)+', y = '+fmtN(2*k,2)+', z = '+fmtN(k,2)+'.';
+ },
+ build:function(m,v){
+  var s=.24,k=v.n/10,a=[1,1,0],b=[1,0,1],c=[0,1,1],d=vmul([5,4,3],k),X=3*k,Y=2*k,Z=k,O=[0,0,0],xa=vmul(a,X),p2=vadd(xa,vmul(b,Y));
+  return axes3(1.5,.7).concat([Ar(O,a,s,'a','a',[0,16],2.2),Ar(O,b,s,'b','b',[-14,-6],2.2),Ar(O,c,s,'c','c',[-14,-4],2.2),
+   lin(O,xa,s,'a',3),lin(xa,p2,s,'b',3),lin(p2,d,s,'c',3),Ar(O,d,s,'accent','d',[14,-8],3.4),Pn(d,s,'D',[12,-10])]);
+ }};
+
+/* ================= solver: coordinates and vectors (§21, §22, §23) ================= */
+function T2(ru,kk){return {ru:ru,kk:kk};}
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=a%b;a=b;b=t;}return a;}
+function exactStr(x2){
+ if(!isFinite(x2))return null;
+ if(Math.abs(x2)<1e-12)return '0';
+ var den,m;
+ for(den=1;den<=720;den++){m=x2*den;if(Math.abs(m-Math.round(m))<1e-8*Math.max(1,m)&&Math.round(m)>0)break;}
+ if(den>720)return null;
+ m=Math.round(m);
+ var mn=m*den,k=1,r=mn,d;
+ for(d=2;d*d<=r;d++){while(r%(d*d)===0){r/=d*d;k*=d;}}
+ var g=gcd(k,den);k/=g;den/=g;
+ if(r===1)return den===1?String(k):k+'/'+den;
+ var top=(k===1?'':String(k))+'√'+r;
+ return den===1?top:top+'/'+den;
+}
+function sqrtStr(x2,d){var e=exactStr(x2);return e?(/^\d+$/.test(e)?e:e+' ≈ '+fmtN(d,4)):'≈ '+fmtN(d,4);}
+function cs(v){return '('+v.map(function(x){return fmtN(x,3);}).join('; ')+')';}
+function pn(x){return x<0?'('+fmtN(x,3)+')':fmtN(x,3);}
+function decStr(a){
+ var nm=['i','j','k'],s='',i,c,ab;
+ for(i=0;i<3;i++){c=a[i];if(Math.abs(c)<1e-12)continue;ab=Math.abs(c);
+  s+=(s?(c<0?' − ':' + '):(c<0?'−':''))+(Math.abs(ab-1)<1e-12?'':fmtN(ab,3)+'·')+nm[i];}
+ return s||'0';
+}
+function isZ(a){return Math.abs(a[0])<1e-12&&Math.abs(a[1])<1e-12&&Math.abs(a[2])<1e-12;}
+
+function eqn(x,y){return Math.abs(x-y)<1e-9*Math.max(1,Math.abs(x),Math.abs(y));}
+var XN=['x','y','z'];
+/* a,b collinear? returns {ok,lam,why} (lam: b = lam*a or a = lam*b for zero case) */
+function colInfo(a,b){
+ var i,lam=null;
+ if(isZ(a)&&isZ(b))return {ok:true,zero:'ab',lam:0};
+ if(isZ(a))return {ok:true,zero:'a',lam:0};
+ if(isZ(b))return {ok:true,zero:'b',lam:0};
+ for(i=0;i<3;i++)if(Math.abs(a[i])>1e-12){lam=b[i]/a[i];break;}
+ for(i=0;i<3;i++)if(!eqn(b[i],lam*a[i]))return {ok:false,lam:lam};
+ return {ok:true,lam:lam};
+}
+function ratioLines(a,b,n1,n2){
+ var r=[],i;
+ for(i=0;i<3;i++){
+  if(Math.abs(a[i])>1e-12)r.push(XN[i]+'₂ / '+XN[i]+'₁ = '+pn(b[i])+' / '+pn(a[i])+' = '+fr(b[i]/a[i]));
+  else r.push(XN[i]+'₁ = 0, '+XN[i]+'₂ = '+fmtN(b[i],3)+(Math.abs(b[i])<1e-12?' ✓':' ✗'));
+ }
+ return r.join(';  ');
+}
+function pf(x){return x<0?'('+fr(x)+')':fr(x);}
+function lc(co,ns){
+ var o='',i,c,ab;
+ for(i=0;i<co.length;i++){
+  c=co[i];if(Math.abs(c)<1e-12)continue;ab=Math.abs(c);
+  o+=(o?(c<0?' − ':' + '):(c<0?'−':''))+(Math.abs(ab-1)<1e-12?'':fr(ab)+'·')+ns[i];
+ }
+ return o||'0';
+}
+function lamWord(l){
+ if(Math.abs(l)<1e-12)return T2('b — нулевой вектор','b — нөлдік вектор');
+ return l>0?T2('сонаправлены (λ > 0)','бағыттас (λ > 0)'):T2('противоположно направлены (λ < 0)','қарама-қарсы бағытталған (λ < 0)');
+}
+/* three vectors coplanar? */
+function copInfo(a,b,c){
+ var D=det3(a,b,c),r={D:D,ok:false,why:'',x:null,y:null,used:null};
+ if(isZ(a)||isZ(b)||isZ(c)){r.ok=true;r.why='zero';return r;}
+ var pairs=[[a,b,c,'ab'],[a,c,b,'ac'],[b,c,a,'bc']],t;
+ for(t=0;t<3;t++){
+  var u=pairs[t][0],w=pairs[t][1];
+  if(isZ(vcross(u,w))){r.ok=true;r.why='col';r.pair=pairs[t][3];return r;}
+ }
+ /* a, b non-collinear: c = x a + y b */
+ var i,j,k,best=null,bd=0;
+ for(i=0;i<3;i++)for(j=i+1;j<3;j++){var d2=a[i]*b[j]-a[j]*b[i];if(Math.abs(d2)>Math.abs(bd)){bd=d2;best=[i,j];}}
+ i=best[0];j=best[1];k=3-i-j;
+ var x=(c[i]*b[j]-c[j]*b[i])/bd,y=(a[i]*c[j]-a[j]*c[i])/bd;
+ r.x=x;r.y=y;r.used=[i,j,k];r.bd=bd;
+ r.ok=eqn(c[k],x*a[k]+y*b[k]);
+ r.why=r.ok?'dec':'no';
+ r.res=c[k]-(x*a[k]+y*b[k]);
+ return r;
+}
+function sysLines(a,b,c){
+ return [0,1,2].map(function(i){return pn(c[i])+' = x·'+pn(a[i])+' + y·'+pn(b[i]);}).join(';  ');
+}
+function vArr(p,q,col,lab,lo,w){return ln(p,q,{c:col,w:w||2.8,arrow:1,lab:lab,le:'m',lt:.5,lo:lo||[10,-8]});}
+
+
+function Tm(ru,kk,mx){var o=T2(ru,kk);o.mx=mx;return o;}
+function dline(a,b,c){
+ var m1=b[1]*c[2]-b[2]*c[1],m2=b[0]*c[2]-b[2]*c[0],m3=b[0]*c[1]-b[1]*c[0];
+ return 'x₁·(y₂z₃ − z₂y₃) − y₁·(x₂z₃ − z₂x₃) + z₁·(x₂y₃ − y₂x₃) = '+pn(a[0])+'·('+pn(b[1])+'·'+pn(c[2])+' − '+pn(b[2])+'·'+pn(c[1])+') − '+pn(a[1])+'·('+pn(b[0])+'·'+pn(c[2])+' − '+pn(b[2])+'·'+pn(c[0])+') + '+pn(a[2])+'·('+pn(b[0])+'·'+pn(c[1])+' − '+pn(b[1])+'·'+pn(c[0])+') = '+pn(a[0])+'·'+pn(m1)+' − '+pn(a[1])+'·'+pn(m2)+' + '+pn(a[2])+'·'+pn(m3)+' = '+fmtN(det3(a,b,c),3);
+}
+function dsm(a,b,c){
+ var m1=b[1]*c[2]-b[2]*c[1],m2=b[0]*c[2]-b[2]*c[0],m3=b[0]*c[1]-b[1]*c[0];
+ return pn(a[0])+'·('+pn(b[1])+'·'+pn(c[2])+' − '+pn(b[2])+'·'+pn(c[1])+') − '+pn(a[1])+'·('+pn(b[0])+'·'+pn(c[2])+' − '+pn(b[2])+'·'+pn(c[0])+') + '+pn(a[2])+'·('+pn(b[0])+'·'+pn(c[1])+' − '+pn(b[1])+'·'+pn(c[0])+') = '+pn(a[0])+'·'+pn(m1)+' − '+pn(a[1])+'·'+pn(m2)+' + '+pn(a[2])+'·'+pn(m3)+' = '+fmtN(det3(a,b,c),3);
+}
+var CKINDS=[
+ {id:'basis',ru:'Образуют ли векторы a, b, c базис',kk:'a, b, c векторлары базис құра ма'},
+ {id:'dec3',ru:'Разложение вектора d по базису a, b, c',kk:'d векторын a, b, c базисі бойынша жіктеу'},
+ {id:'ops',ru:'Действия над векторами, заданными в базисе',kk:'Базисте берілген векторларға амалдар'},
+ {id:'cent',ru:'Точка пересечения медиан треугольника',kk:'Үшбұрыш медианаларының қиылысу нүктесі'},
+ {id:'div',ru:'Деление отрезка в данном отношении',kk:'Кесіндіні берілген қатынаста бөлу'},
+ {id:'pbox',ru:'Параллелепипед: диагонали и объём',kk:'Параллелепипед: диагональдар және көлем'}
+];
+var CFLD={
+ basis:[['k1','a','v'],['k2','b','v'],['k3','c','v']],
+ dec3:[['k1','a','v'],['k2','b','v'],['k3','c','v'],['k4','d','v']],
+ ops:[['k1','p','v'],['k2','q','v'],['u','λ','n']],
+ cent:[['k1','A','v'],['k2','B','v'],['k3','C','v']],
+ div:[['k1','A','v'],['k2','B','v'],['u','λ','n']],
+ pbox:[['k1','a = AB','v'],['k2','b = AD','v'],['k3','c = AA₁','v']]
+};
+var CDEF={
+ basis:{k1:[1,1,0],k2:[1,0,1],k3:[0,1,1]},
+ dec3:{k1:[1,1,0],k2:[1,0,1],k3:[0,1,1],k4:[5,4,3]},
+ ops:{k1:[2,1,0],k2:[1,-1,3],u:2},
+ cent:{k1:[0,0,0],k2:[3,3,0],k3:[3,0,3]},
+ div:{k1:[0,0,0],k2:[6,6,6],u:2},
+ pbox:{k1:[2,0,0],k2:[0,3,0],k3:[0,0,4]}
+};
+var SOLEX=[
+ {id:'e1',tag:'11.4',ru:'Базис ли a(1; 1; 0), b(1; 0; 1), c(0; 1; 1)?',kk:'a(1; 1; 0), b(1; 0; 1), c(0; 1; 1) базис па?',kind:'basis',vals:{k1:[1,1,0],k2:[1,0,1],k3:[0,1,1]}},
+ {id:'e2',tag:'11.4',ru:'Базис ли a(1; 2; 3), b(2; 1; 0), c(3; 3; 3)?',kk:'a(1; 2; 3), b(2; 1; 0), c(3; 3; 3) базис па?',kind:'basis',vals:{k1:[1,2,3],k2:[2,1,0],k3:[3,3,3]}},
+ {id:'e3',tag:'11.4',ru:'Разложить d(5; 4; 3) по a(1; 1; 0), b(1; 0; 1), c(0; 1; 1)',kk:'d(5; 4; 3) векторын a(1; 1; 0), b(1; 0; 1), c(0; 1; 1) бойынша жіктеу',kind:'dec3',vals:{k1:[1,1,0],k2:[1,0,1],k3:[0,1,1],k4:[5,4,3]}},
+ {id:'e4',tag:'11.4',ru:'Разложить d(2; −3; 4) по i, j, k',kk:'d(2; −3; 4) векторын i, j, k бойынша жіктеу',kind:'dec3',vals:{k1:[1,0,0],k2:[0,1,0],k3:[0,0,1],k4:[2,-3,4]}},
+ {id:'e5',tag:'11.4',ru:'Разложить d(1; 2; 3) по a(1; 2; 0), b(0; 1; 2), c(2; 0; 1)',kk:'d(1; 2; 3) векторын a(1; 2; 0), b(0; 1; 2), c(2; 0; 1) бойынша жіктеу',kind:'dec3',vals:{k1:[1,2,0],k2:[0,1,2],k3:[2,0,1],k4:[1,2,3]}},
+ {id:'e6',tag:'11.4',ru:'p(2; 1; 0), q(1; −1; 3), λ = 2: p + q, p − q, λ·p',kk:'p(2; 1; 0), q(1; −1; 3), λ = 2: p + q, p − q, λ·p',kind:'ops',vals:{k1:[2,1,0],k2:[1,-1,3],u:2}},
+ {id:'e7',tag:'11.4',ru:'p(1; 2; 3), q(−2; 0; 1), λ = −1: p + q, p − q, λ·p',kk:'p(1; 2; 3), q(−2; 0; 1), λ = −1: p + q, p − q, λ·p',kind:'ops',vals:{k1:[1,2,3],k2:[-2,0,1],u:-1}},
+ {id:'e8',tag:'11.4',ru:'Точка пересечения медиан треугольника A(0; 0; 0), B(3; 3; 0), C(3; 0; 3)',kk:'A(0; 0; 0), B(3; 3; 0), C(3; 0; 3) үшбұрышы медианаларының қиылысу нүктесі',kind:'cent',vals:{k1:[0,0,0],k2:[3,3,0],k3:[3,0,3]}},
+ {id:'e9',tag:'11.4',ru:'Точка пересечения медиан A(1; 2; 3), B(4; 5; 3), C(1; 5; 6)',kk:'A(1; 2; 3), B(4; 5; 3), C(1; 5; 6) медианаларының қиылысу нүктесі',kind:'cent',vals:{k1:[1,2,3],k2:[4,5,3],k3:[1,5,6]}},
+ {id:'e10',tag:'11.4',ru:'A(0; 0; 0), B(6; 6; 6), AC : CB = 2',kk:'A(0; 0; 0), B(6; 6; 6), AC : CB = 2',kind:'div',vals:{k1:[0,0,0],k2:[6,6,6],u:2}},
+ {id:'e11',tag:'11.4',ru:'A(1; 0; −1), B(4; 3; 5), AC : CB = 1/2',kk:'A(1; 0; −1), B(4; 3; 5), AC : CB = 1/2',kind:'div',vals:{k1:[1,0,-1],k2:[4,3,5],u:.5}},
+ {id:'e12',tag:'11.4',ru:'Параллелепипед: AB = a(2; 0; 0), AD = b(0; 3; 0), AA₁ = c(0; 0; 4)',kk:'Параллелепипед: AB = a(2; 0; 0), AD = b(0; 3; 0), AA₁ = c(0; 0; 4)',kind:'pbox',vals:{k1:[2,0,0],k2:[0,3,0],k3:[0,0,4]}}
+];
+
+function cSolve(kind,V){
+ var out={ok:true,res:[],steps:[],pts:[],prims:[],box:null},a=V.k1,b=V.k2,c3=V.k3,d4=V.k4,i;
+ function bad(ru,kk){out.ok=false;out.err=T2(ru,kk);return out;}
+ var P=function(p,lab,o){return pt(p,lab,{o:o||[11,-10]});};
+ var YES=T2('да','иә'),NO=T2('нет','жоқ'),O0=[0,0,0];
+ if(kind==='basis'){
+  var Dl=det3(a,b,c3),ok=Math.abs(Dl)>1e-9,f=copInfo(a,b,c3);
+  out.res=[{k:T2('Векторы a, b, c образуют базис?','a, b, c векторлары базис құра ма?'),v:ok?YES:NO,main:1},{k:T2('Определитель Δ','Δ анықтауышы'),v:fmtN(Dl,3)}];
+  out.steps=[T2('Три вектора образуют базис, если они некомпланарны. Проверим определитель из их координат: Δ = a·(b × c).','Үш вектор компланар емес болса, базис құрайды. Олардың координаталарынан құралған анықтауышты тексереміз: Δ = a·(b × c).'),
+   Tm('Считаем определитель Δ: в строки записываем координаты a, b, c.','Δ анықтауышын есептейміз: жолдарға a, b, c координаталарын жазамыз.',{r:[a,b,c3]}),
+   T2('Δ = '+fmtN(Dl,3)+(ok?' ≠ 0: векторы некомпланарны.':' = 0: векторы компланарны.'),'Δ = '+fmtN(Dl,3)+(ok?' ≠ 0: векторлар компланар емес.':' = 0: векторлар компланар.'))];
+  if(ok)out.steps.push(T2('Ответ: векторы образуют базис, любой вектор раскладывается по ним единственным образом.','Жауабы: векторлар базис құрайды, кез келген вектор олар бойынша жалғыз тәсілмен жіктеледі.'));
+  else{
+   out.steps.push(f.why==='zero'?T2('Один из векторов нулевой.','Векторлардың бірі нөлдік.'):(f.why==='col'?T2('Два вектора коллинеарны, поэтому три вектора лежат в одной плоскости.','Екі вектор коллинеар, сондықтан үш вектор бір жазықтықта жатады.'):T2('Вектор c раскладывается по a и b: c = '+lc([f.x,f.y],['a','b'])+'.','c векторы a және b арқылы жіктеледі: c = '+lc([f.x,f.y],['a','b'])+'.')));
+   out.steps.push(T2('Ответ: векторы не образуют базис.','Жауабы: векторлар базис құрамайды.'));
+  }
+  out.pts=[a,b,c3];
+  out.prims=[];
+  if(!ok&&!isZ(vcross(a,b)))out.prims.push(pl([vadd(vmul(a,-.5),vmul(b,-.5)),vadd(vmul(a,1.2),vmul(b,-.5)),vadd(vmul(a,1.2),vmul(b,1.2)),vadd(vmul(a,-.5),vmul(b,1.2))],'a','',2));
+  out.prims=out.prims.concat([vArr(O0,a,'a','a',[-14,-6],2.6),vArr(O0,b,'b','b',[-12,-8],2.6),vArr(O0,c3,ok?'accent':'c','c',[14,-8],3.2)]);
+  return out;
+ }
+ if(kind==='dec3'){
+  var D3=det3(a,b,c3);
+  if(Math.abs(D3)<1e-9)return bad('Векторы a, b, c компланарны (Δ = 0): они не образуют базис, разложение по ним невозможно или не единственно.','a, b, c векторлары компланар (Δ = 0): олар базис құрмайды, олар бойынша жіктеу мүмкін емес немесе жалғыз емес.');
+  var X=det3(d4,b,c3)/D3,Y=det3(a,d4,c3)/D3,Z=det3(a,b,d4)/D3,chk=vadd(vmul(a,X),vadd(vmul(b,Y),vmul(c3,Z)));
+  out.res=[{k:T2('Разложение d','d жіктелуі'),v:'d = '+lc([X,Y,Z],['a','b','c']),main:1},{k:T2('Координаты d в базисе a, b, c','d-ның a, b, c базисіндегі координаталары'),v:'('+fr(X)+'; '+fr(Y)+'; '+fr(Z)+')'},{k:T2('Определитель Δ','Δ анықтауышы'),v:fmtN(D3,3)}];
+  var eqs=[0,1,2].map(function(k){return 'x·'+pn(a[k])+' + y·'+pn(b[k])+' + z·'+pn(c3[k])+' = '+fmtN(d4[k],3);});
+  var D1=det3(d4,b,c3),D2=det3(a,d4,c3),D3b=det3(a,b,d4);
+  out.steps=[T2('Идея: нужно подобрать числа x, y, z так, чтобы d = x·a + y·b + z·c (теорема о разложении). Равенство векторов — это равенство каждой координаты.','Идея: d = x·a + y·b + z·c болатындай x, y, z сандарын таңдау керек (жіктеу теоремасы). Векторлардың теңдігі — әр координатаның теңдігі.'),
+   T2('Шаг 1. Записываем систему: 1-е уравнение — по x-координатам, 2-е — по y, 3-е — по z: '+eqs.join(';  ')+'.','1-қадам. Жүйені жазамыз: 1-теңдеу — x-координаталар бойынша, 2-сі — y бойынша, 3-сі — z бойынша: '+eqs.join(';  ')+'.'),
+   Tm('Шаг 2. Проверяем, что векторы образуют базис: считаем определитель Δ (строки — координаты a, b, c).','2-қадам. Векторлардың базис құрайтынын тексереміз: Δ анықтауышын есептейміз (жолдар — a, b, c координаталары).',{r:[a,b,c3]}),
+   T2('Δ = '+fmtN(D3,3)+' ≠ 0, значит, решение существует и единственно.','Δ = '+fmtN(D3,3)+' ≠ 0, демек шешімі бар және жалғыз.'),
+   Tm('Шаг 3. Вспомогательные определители. В Δ вместо строки a ставим d: Δ₁.','3-қадам. Көмекші анықтауыштар. Δ-да a жолының орнына d қоямыз: Δ₁.',{r:[d4,b,c3],name:'Δ₁',compact:1}),
+   Tm('Вместо строки b ставим d: Δ₂.','b жолының орнына d қоямыз: Δ₂.',{r:[a,d4,c3],name:'Δ₂',compact:1}),
+   Tm('Вместо строки c ставим d: Δ₃.','c жолының орнына d қоямыз: Δ₃.',{r:[a,b,d4],name:'Δ₃',compact:1}),
+   T2('Шаг 4. Формулы Крамера: x = Δ₁/Δ = '+fmtN(D1,3)+'/'+pn(D3)+' = '+fr(X)+',  y = Δ₂/Δ = '+fmtN(D2,3)+'/'+pn(D3)+' = '+fr(Y)+',  z = Δ₃/Δ = '+fmtN(D3b,3)+'/'+pn(D3)+' = '+fr(Z)+'.','4-қадам. Крамер формулалары: x = Δ₁/Δ = '+fmtN(D1,3)+'/'+pn(D3)+' = '+fr(X)+',  y = Δ₂/Δ = '+fmtN(D2,3)+'/'+pn(D3)+' = '+fr(Y)+',  z = Δ₃/Δ = '+fmtN(D3b,3)+'/'+pn(D3)+' = '+fr(Z)+'.'),
+   T2('Шаг 5. Проверка — подставляем x, y, z в каждое уравнение: '+[0,1,2].map(function(k){return fr(X)+'·'+pn(a[k])+' + '+fr(Y)+'·'+pn(b[k])+' + '+fr(Z)+'·'+pn(c3[k])+' = '+fmtN(chk[k],3);}).join(';  ')+'. Все три значения совпадают с координатами d.','5-қадам. Тексеру — x, y, z мәндерін әр теңдеуге қоямыз: '+[0,1,2].map(function(k){return fr(X)+'·'+pn(a[k])+' + '+fr(Y)+'·'+pn(b[k])+' + '+fr(Z)+'·'+pn(c3[k])+' = '+fmtN(chk[k],3);}).join(';  ')+'. Үш мән де d координаталарымен сәйкес келеді.'),
+   T2('Ответ: d = '+lc([X,Y,Z],['a','b','c'])+', координаты d в базисе a, b, c: ('+fr(X)+'; '+fr(Y)+'; '+fr(Z)+').','Жауабы: d = '+lc([X,Y,Z],['a','b','c'])+', d-ның a, b, c базисіндегі координаталары: ('+fr(X)+'; '+fr(Y)+'; '+fr(Z)+').')];
+  var xa=vmul(a,X),yb=vmul(b,Y);
+  out.pts=[a,b,c3,d4,xa,vadd(xa,yb)];
+  out.prims=[vArr(O0,a,'a','a',[-14,-6],2.2),vArr(O0,b,'b','b',[-12,-8],2.2),vArr(O0,c3,'c','c',[-14,-4],2.2),
+   ln(O0,xa,{c:'a',w:3}),ln(xa,vadd(xa,yb),{c:'b',w:3}),ln(vadd(xa,yb),d4,{c:'c',w:3}),vArr(O0,d4,'accent','d',[14,-8],3.4),P(d4,'D',[12,-10])];
+  return out;
+ }
+ if(kind==='ops'){
+  var l=V.u,s1=vadd(a,b),s2=vsub(a,b),m1=vmul(a,l),m2=vsub(vmul(a,l),b);
+  out.res=[{k:T2('p + q','p + q'),v:cs(s1),main:1},{k:T2('p − q','p − q'),v:cs(s2)},{k:T2('λ·p, λ = '+fmtN(l,3),'λ·p, λ = '+fmtN(l,3)),v:cs(m1)},{k:T2('λ·p − q','λ·p − q'),v:cs(m2)}];
+  out.steps=[T2('Векторы заданы координатами в одном базисе, поэтому действия выполняются покоординатно.','Векторлар бір базисте координаталарымен берілген, сондықтан амалдар координаталары бойынша орындалады.'),
+   T2('p + q = ('+[0,1,2].map(function(k){return pn(a[k])+' + '+pn(b[k]);}).join('; ')+') = '+cs(s1)+'.','p + q = ('+[0,1,2].map(function(k){return pn(a[k])+' + '+pn(b[k]);}).join('; ')+') = '+cs(s1)+'.'),
+   T2('p − q = ('+[0,1,2].map(function(k){return pn(a[k])+' − '+pn(b[k]);}).join('; ')+') = '+cs(s2)+'.','p − q = ('+[0,1,2].map(function(k){return pn(a[k])+' − '+pn(b[k]);}).join('; ')+') = '+cs(s2)+'.'),
+   T2('λ·p = ('+[0,1,2].map(function(k){return pn(l)+'·'+pn(a[k]);}).join('; ')+') = '+cs(m1)+'.','λ·p = ('+[0,1,2].map(function(k){return pn(l)+'·'+pn(a[k]);}).join('; ')+') = '+cs(m1)+'.'),
+   T2('λ·p − q = '+cs(m1)+' − '+cs(b)+' = '+cs(m2)+'.','λ·p − q = '+cs(m1)+' − '+cs(b)+' = '+cs(m2)+'.')];
+  var cc=colInfo(a,b);
+  out.steps.push(cc.ok?T2('Векторы p и q коллинеарны (координаты пропорциональны).','p және q векторлары коллинеар (координаталары пропорционал).'):T2('Векторы p и q не коллинеарны.','p және q векторлары коллинеар емес.'));
+  out.pts=[a,b,s1,m1];
+  out.prims=[vArr(O0,a,'a','p',[-14,-6],2.6),vArr(a,s1,'b','q',[14,-6],2.6),vArr(O0,s1,'accent','p+q',[14,-8],3.4)];
+  return out;
+ }
+ if(kind==='cent'){
+  var G=[0,1,2].map(function(k){return (a[k]+b[k]+c3[k])/3;}),M=[0,1,2].map(function(k){return (b[k]+c3[k])/2;}),AB=vsub(b,a),AC=vsub(c3,a),AM=vsub(M,a),AG=vsub(G,a);
+  if(isZ(vcross(AB,AC)))return bad('Точки лежат на одной прямой: треугольник не получается.','Нүктелер бір түзуде жатыр: үшбұрыш шықпайды.');
+  out.res=[{k:T2('Точка пересечения медиан G','Медианалардың қиылысу нүктесі G'),v:'G'+cs(G),main:1},{k:T2('Середина M стороны BC','BC қабырғасының ортасы M'),v:'M'+cs(M)},{k:T2('Вектор AG','AG векторы'),v:'AG'+cs(AG)}];
+  out.steps=[T2('Точка G — пересечение медиан: OG = ⅓·(OA + OB + OC) для любой точки O; в координатах это среднее арифметическое координат вершин.','G — медианалардың қиылысу нүктесі: кез келген O нүктесі үшін OG = ⅓·(OA + OB + OC); координаталарда бұл төбелер координаталарының орта арифметикалық мәні.'),
+   T2('x = ('+fmtN(a[0],3)+' + '+pn(b[0])+' + '+pn(c3[0])+')/3 = '+fr(G[0])+',  y = ('+fmtN(a[1],3)+' + '+pn(b[1])+' + '+pn(c3[1])+')/3 = '+fr(G[1])+',  z = ('+fmtN(a[2],3)+' + '+pn(b[2])+' + '+pn(c3[2])+')/3 = '+fr(G[2])+'.','x = ('+fmtN(a[0],3)+' + '+pn(b[0])+' + '+pn(c3[0])+')/3 = '+fr(G[0])+',  y = ('+fmtN(a[1],3)+' + '+pn(b[1])+' + '+pn(c3[1])+')/3 = '+fr(G[1])+',  z = ('+fmtN(a[2],3)+' + '+pn(b[2])+' + '+pn(c3[2])+')/3 = '+fr(G[2])+'.'),
+   T2('Проверка через медиану. Середина M стороны BC: (('+pn(b[0])+' + '+pn(c3[0])+')/2; ('+pn(b[1])+' + '+pn(c3[1])+')/2; ('+pn(b[2])+' + '+pn(c3[2])+')/2) = '+cs(M)+'. Вектор AM = M − A = '+cs(AM)+'.','Медиана арқылы тексеру. BC қабырғасының ортасы M: (('+pn(b[0])+' + '+pn(c3[0])+')/2; ('+pn(b[1])+' + '+pn(c3[1])+')/2; ('+pn(b[2])+' + '+pn(c3[2])+')/2) = '+cs(M)+'. AM = M − A = '+cs(AM)+' векторы.'),
+   T2('AG = G − A = '+cs(AG)+' = ⅔·AM = ⅔·'+cs(AM)+': G делит медиану AM в отношении 2 : 1, считая от вершины A.','AG = G − A = '+cs(AG)+' = ⅔·AM = ⅔·'+cs(AM)+': G медиана AM-ді A төбесінен бастап 2 : 1 қатынасында бөледі.'),
+   T2('Ответ: G'+cs(G)+'.','Жауабы: G'+cs(G)+'.')];
+  out.pts=[a,b,c3,G];
+  out.prims=[ln(a,b,{c:'a',w:2.4}),ln(b,c3,{c:'b',w:2.4}),ln(c3,a,{c:'c',w:2.4}),ln(a,M,{c:'faint',d:1,w:1.6}),P(a,'A',[-14,-8]),P(b,'B',[12,-10]),P(c3,'C',[0,16]),P(M,'M',[14,8]),P(G,'G',[-12,-10])];
+  return out;
+ }
+ if(kind==='div'){
+  var lm=V.u;
+  if(!(lm>0))return bad('Отношение λ должно быть положительным (точка C лежит на отрезке AB).','λ қатынасы оң болуы керек (C нүктесі AB кесіндісінде жатады).');
+  var c1=1/(1+lm),c2=lm/(1+lm),C=[0,1,2].map(function(k){return (a[k]+lm*b[k])/(1+lm);}),AB2=vsub(b,a);
+  out.res=[{k:T2('Точка C','C нүктесі'),v:'C'+cs(C),main:1},{k:T2('OC через OA и OB','OC-ны OA және OB арқылы'),v:'OC = '+fr(c1)+'·OA + '+fr(c2)+'·OB'},{k:T2('AC : AB','AC : AB'),v:fr(c2)}];
+  out.steps=[T2('Из AC : CB = λ следует AC = λ/(1 + λ)·AB, поэтому OC = 1/(1 + λ)·OA + λ/(1 + λ)·OB.','AC : CB = λ болғандықтан AC = λ/(1 + λ)·AB, сондықтан OC = 1/(1 + λ)·OA + λ/(1 + λ)·OB.'),
+   T2('λ = '+fr(lm)+': коэффициенты 1/(1 + λ) = '+fr(c1)+' и λ/(1 + λ) = '+fr(c2)+'.','λ = '+fr(lm)+': 1/(1 + λ) = '+fr(c1)+' және λ/(1 + λ) = '+fr(c2)+' коэффициенттері.'),
+   T2('x = ('+fmtN(a[0],3)+' + '+pn(lm)+'·'+pn(b[0])+')/(1 + '+fr(lm)+') = '+fr(C[0])+',  y = ('+fmtN(a[1],3)+' + '+pn(lm)+'·'+pn(b[1])+')/(1 + '+fr(lm)+') = '+fr(C[1])+',  z = ('+fmtN(a[2],3)+' + '+pn(lm)+'·'+pn(b[2])+')/(1 + '+fr(lm)+') = '+fr(C[2])+'.','x = ('+fmtN(a[0],3)+' + '+pn(lm)+'·'+pn(b[0])+')/(1 + '+fr(lm)+') = '+fr(C[0])+',  y = ('+fmtN(a[1],3)+' + '+pn(lm)+'·'+pn(b[1])+')/(1 + '+fr(lm)+') = '+fr(C[1])+',  z = ('+fmtN(a[2],3)+' + '+pn(lm)+'·'+pn(b[2])+')/(1 + '+fr(lm)+') = '+fr(C[2])+'.'),
+   T2('Проверка: AC = '+cs(vsub(C,a))+' = '+fr(c2)+'·AB'+cs(AB2)+'.','Тексеру: AC = '+cs(vsub(C,a))+' = '+fr(c2)+'·AB'+cs(AB2)+'.'),
+   T2('Ответ: C'+cs(C)+'.','Жауабы: C'+cs(C)+'.')];
+  out.pts=[a,b,C];
+  out.prims=[ln(a,b,{c:'a',w:2.8}),vArr(O0,C,'faint','',null,1.6),P(a,'A',[-14,-8]),P(b,'B',[12,-10]),P(C,'C',[14,8])];
+  return out;
+ }
+ if(kind==='pbox'){
+  var Dv=det3(a,b,c3);
+  if(Math.abs(Dv)<1e-9)return bad('Векторы a, b, c компланарны: параллелепипед вырождается (объём равен 0).','a, b, c векторлары компланар: параллелепипед азғындалады (көлемі 0).');
+  var d1=vadd(a,vadd(b,c3)),d2=vsub(vadd(a,b),c3),d3=vadd(vsub(b,a),c3),d4v=vadd(vsub(a,b),c3),Oc=vmul(d1,.5);
+  function dl(v){var q=vdot(v,v);return sqrtStr(q,Math.sqrt(q));}
+  out.res=[{k:T2('Диагональ AC₁ = a + b + c','AC₁ = a + b + c диагоналі'),v:'AC₁'+cs(d1)+',  |AC₁| = '+dl(d1),main:1},{k:T2('A₁C = a + b − c','A₁C = a + b − c'),v:'A₁C'+cs(d2)},{k:T2('BD₁ = −a + b + c','BD₁ = −a + b + c'),v:'BD₁'+cs(d3)},{k:T2('DB₁ = a − b + c','DB₁ = a − b + c'),v:'DB₁'+cs(d4v)},{k:T2('Центр O: AO = ½(a + b + c)','Центр O: AO = ½(a + b + c)'),v:'AO'+cs(Oc)},{k:T2('Объём V = |Δ|','Көлемі V = |Δ|'),v:fmtN(Math.abs(Dv),3)}];
+  out.steps=[T2('Рёбра из вершины A: AB = a, AD = b, AA₁ = c. Они некомпланарны (Δ = '+fmtN(Dv,3)+' ≠ 0), поэтому образуют базис.','A төбесінен шығатын қырлар: AB = a, AD = b, AA₁ = c. Олар компланар емес (Δ = '+fmtN(Dv,3)+' ≠ 0), сондықтан базис құрайды.'),
+   T2('Диагональ AC₁: идём от A к C₁ по рёбрам: AC₁ = AB + BC + CC₁ = a + b + c (BC = AD = b, CC₁ = AA₁ = c). По координатам: '+cs(a)+' + '+cs(b)+' + '+cs(c3)+' = '+cs(d1)+'. Длина |AC₁| = '+dl(d1)+'.','AC₁ диагоналі: A-дан C₁-ге қырлар бойымен барамыз: AC₁ = AB + BC + CC₁ = a + b + c (BC = AD = b, CC₁ = AA₁ = c). Координаталар бойынша: '+cs(a)+' + '+cs(b)+' + '+cs(c3)+' = '+cs(d1)+'. Ұзындығы |AC₁| = '+dl(d1)+'.'),
+   T2('Диагональ A₁C: от A₁ спускаемся в A (−c), затем идём по основанию AC = a + b: A₁C = −c + a + b = a + b − c = '+cs(a)+' + '+cs(b)+' − '+cs(c3)+' = '+cs(d2)+'.','A₁C диагоналі: A₁-ден A-ға түсеміз (−c), сосын табан бойымен AC = a + b жүреміз: A₁C = −c + a + b = a + b − c = '+cs(a)+' + '+cs(b)+' − '+cs(c3)+' = '+cs(d2)+'.'),
+   T2('Диагональ BD₁: от B к A (−a), от A к D (+b), от D к D₁ (+c): BD₁ = −a + b + c = −'+cs(a)+' + '+cs(b)+' + '+cs(c3)+' = '+cs(d3)+'.','BD₁ диагоналі: B-дан A-ға (−a), A-дан D-ға (+b), D-дан D₁-ге (+c): BD₁ = −a + b + c = −'+cs(a)+' + '+cs(b)+' + '+cs(c3)+' = '+cs(d3)+'.'),
+   T2('Диагональ DB₁: от D к A (−b), от A к B (+a), от B к B₁ (+c): DB₁ = a − b + c = '+cs(a)+' − '+cs(b)+' + '+cs(c3)+' = '+cs(d4v)+'.','DB₁ диагоналі: D-дан A-ға (−b), A-дан B-ға (+a), B-дан B₁-ге (+c): DB₁ = a − b + c = '+cs(a)+' − '+cs(b)+' + '+cs(c3)+' = '+cs(d4v)+'.'),
+   T2('Диагонали делятся точкой O пополам: AO = ½·AC₁ = '+cs(Oc)+'.','Диагональдар O нүктесінде тең бөлінеді: AO = ½·AC₁ = '+cs(Oc)+'.'),
+   Tm('Объём параллелепипеда V = |Δ|, где Δ — определитель из координат a, b, c.','Параллелепипедтің көлемі V = |Δ|, мұндағы Δ — a, b, c координаталарынан құралған анықтауыш.',{r:[a,b,c3]}),
+   T2('Значит, V = '+fmtN(Math.abs(Dv),3)+'.','Демек, V = '+fmtN(Math.abs(Dv),3)+'.')];
+  var Vv={A:O0,B:a,D:b,C:vadd(a,b),A1:c3,B1:vadd(a,c3),D1:vadd(b,c3),C1:d1},ed=[['A','B'],['D','C'],['A1','B1'],['D1','C1'],['A','D'],['B','C'],['A1','D1'],['B1','C1'],['A','A1'],['B','B1'],['D','D1'],['C','C1']];
+  out.pts=[d1,a,b,c3];
+  out.prims=ed.map(function(e){return dashed(Vv[e[0]],Vv[e[1]]);}).concat([vArr(O0,a,'a','a',[0,16],2.4),vArr(O0,b,'b','b',[-14,-6],2.4),vArr(O0,c3,'c','c',[-14,-4],2.4),vArr(O0,d1,'accent','',null,3.4),P(O0,'A',[-14,10]),P(d1,'C₁',[12,-10])]);
+  return out;
+ }
+ return bad('Неизвестная задача.','Белгісіз есеп.');
+}
+
+var CVK=['D','C','B','A','D1','C1','B1','A1'],CVN=['D','C','B','A','D₁','C₁','B₁','A₁'];
+function vname(k){return CVN[CVK.indexOf(k)];}
+function boxV(k,p,q,r){return {A:[0,q,0],B:[p,q,0],C:[p,0,0],D:[0,0,0],A1:[0,q,r],B1:[p,q,r],C1:[p,0,r],D1:[0,0,r]}[k];}
+
+/* scene: display coords -> render coords with automatic scale */
+function cScene(out){
+ var m=1,i;
+ out.pts.forEach(function(p){p.forEach(function(c){m=Math.max(m,Math.abs(c));});});
+ var s=1.2/(m+.2),Lp=Math.min(1.45,(m+.8)*s),Ln=Math.min(.9,(m*.5+.5)*s);
+ var map=function(X){return [X[0]*s,X[2]*s,X[1]*s];};
+ if(out.box){
+  var b=out.box,mx=Math.max(b.p,b.q,b.r),sb=.8/mx,P=boxPolyD(b.p,b.q,b.r,sb);
+  P.ov=axes3((mx+1)*sb*1.1,.5*sb*mx+.3,{noO:1}).concat([ln(map2(b.P,sb),map2(b.Q,sb),{c:'accent',w:3.2,arrow:1})]);
+  return [P];
+ }
+ function map2(X,k){return [X[0]*k,X[2]*k,X[1]*k];}
+ var pr=out.prims.map(function(p){
+  var q={},k;for(k in p)q[k]=p[k];
+  if(p.k==='line'){q.a=map(p.a);q.b=map(p.b);}
+  else if(p.k==='plane'){q.pts=p.pts.map(map);}
+  else if(p.k==='pt'){q.p=map(p.p);}
+  else if(p.k==='ang'){var uu=vunit([p.u[0],p.u[2],p.u[1]]),ww=vunit([p.w[0],p.w[2],p.w[1]]);q.o=map(p.o);q.u=uu;q.w=ww;q.r=Math.min(.3,.35*Math.min(vlen(map(out.pts[0])),vlen(map(out.pts[1])))||.3);}
+  return q;
+ });
+ return axes3(Lp,Ln).concat(pr);
+}
+
+/* ---------- reference data ---------- */
+var GROUPS=[
+ {id:'thm',ru:'Теорема о разложении',kk:'Жіктеу теоремасы'},
+ {id:'box',ru:'Параллелепипед',kk:'Параллелепипед'},
+ {id:'app',ru:'Применение',kk:'Қолданылуы'},
+ {id:'term',ru:'Термины',kk:'Терминдер'}
+];
+var REF=[
+ {g:'thm',s:'a, b, c некомпланарны',ru:'Три вектора, не лежащие в одной плоскости, образуют базис пространства.',kk:'Бір жазықтықта жатпайтын үш вектор кеңістіктің базисін құрайды.',src:'11.4'},
+ {g:'thm',s:'d = x·a + y·b + z·c',ru:'Разложение вектора d по трём некомпланарным векторам; x, y, z определены единственным образом.',kk:'d векторын компланар емес үш вектор бойынша жіктеу; x, y, z бір мәнді анықталады.',src:'11.4'},
+ {g:'thm',s:'d(x; y; z)',ru:'Координаты вектора d в базисе a, b, c — коэффициенты разложения.',kk:'d векторының a, b, c базисіндегі координаталары — жіктеу коэффициенттері.',src:'11.4'},
+ {g:'thm',s:'Δ = a·(b × c) ≠ 0',ru:'Определитель из координат векторов не равен нулю: векторы образуют базис.',kk:'Векторлар координаталарынан құралған анықтауыш нөлге тең емес: векторлар базис құрайды.',src:'11.4'},
+ {g:'thm',s:'Δ = 0',ru:'Определитель равен нулю: векторы компланарны и базиса не образуют.',kk:'Анықтауыш нөлге тең: векторлар компланар және базис құрамайды.',src:'11.4'},
+ {g:'thm',s:'p + q = (x₁+x₂; y₁+y₂; z₁+z₂)',ru:'Сумма векторов, заданных координатами в одном базисе.',kk:'Бір базисте координаталарымен берілген векторлардың қосындысы.',src:'11.4'},
+ {g:'thm',s:'λ·p = (λx₁; λy₁; λz₁)',ru:'Произведение вектора на число в координатах базиса.',kk:'Вектордың санға көбейтіндісі базис координаталарында.',src:'11.4'},
+ {g:'thm',s:'p = q ⇔ x₁ = x₂, y₁ = y₂, z₁ = z₂',ru:'Равенство векторов равносильно равенству их координат в одном базисе.',kk:'Векторлардың теңдігі бір базисте олардың координаталарының теңдігіне пара-пар.',src:'11.4'},
+ {g:'thm',s:'d = x·i + y·j + z·k',ru:'Разложение по координатным векторам: коэффициенты — координаты d(x; y; z).',kk:'Координаталық векторлар бойынша жіктеу: коэффициенттер — d(x; y; z) координаталары.',src:'11.4'},
+ {g:'thm',s:'x = Δ₁/Δ, y = Δ₂/Δ, z = Δ₃/Δ',ru:'Формулы Крамера для коэффициентов разложения при Δ ≠ 0.',kk:'Δ ≠ 0 болғанда жіктеу коэффициенттеріне арналған Крамер формулалары.',src:'11.4'},
+ {g:'box',s:'AB = a, AD = b, AA₁ = c',ru:'Рёбра параллелепипеда ABCDA₁B₁C₁D₁, выходящие из вершины A, как базис.',kk:'A төбесінен шығатын ABCDA₁B₁C₁D₁ параллелепипедінің қырлары базис ретінде.',src:'11.4'},
+ {g:'box',s:'AC = a + b',ru:'Диагональ основания параллелепипеда.',kk:'Параллелепипед табанының диагоналі.',src:'11.4'},
+ {g:'box',s:'AC₁ = a + b + c',ru:'Диагональ параллелепипеда (правило параллелепипеда).',kk:'Параллелепипед диагоналі (параллелепипед ережесі).',src:'11.4'},
+ {g:'box',s:'A₁C = a + b − c',ru:'Диагональ A₁C параллелепипеда.',kk:'Параллелепипедтің A₁C диагоналі.',src:'11.4'},
+ {g:'box',s:'BD₁ = −a + b + c',ru:'Диагональ BD₁ параллелепипеда.',kk:'Параллелепипедтің BD₁ диагоналі.',src:'11.4'},
+ {g:'box',s:'DB₁ = a − b + c',ru:'Диагональ DB₁ параллелепипеда.',kk:'Параллелепипедтің DB₁ диагоналі.',src:'11.4'},
+ {g:'box',s:'AO = ½(a + b + c)',ru:'Центр параллелепипеда — середина диагонали AC₁.',kk:'Параллелепипедтің центрі — AC₁ диагоналінің ортасы.',src:'11.4'},
+ {g:'box',s:'DC = AB = a',ru:'Противоположные рёбра параллелепипеда равны как векторы.',kk:'Параллелепипедтің қарама-қарсы қырлары вектор ретінде тең.',src:'11.4'},
+ {g:'box',s:'PQ = AQ − AP',ru:'Вектор с концами в точках P и Q выражают через вершину A.',kk:'P және Q нүктелеріндегі ұштары бар векторды A төбесі арқылы өрнектейді.',src:'11.4'},
+ {g:'box',s:'V = |a·(b × c)| = |Δ|',ru:'Объём параллелепипеда, построенного на векторах a, b, c.',kk:'a, b, c векторларына салынған параллелепипедтің көлемі.',src:'11.4'},
+ {g:'app',s:'DK = ½(a + b)',ru:'Середина K ребра AB тетраэдра DABC (DA = a, DB = b).',kk:'DABC тетраэдрінің AB қырының ортасы K (DA = a, DB = b).',src:'11.4'},
+ {g:'app',s:'OM = ⅓(OA + OB + OC)',ru:'Точка M пересечения медиан треугольника ABC; O — любая точка.',kk:'ABC үшбұрышы медианаларының қиылысу нүктесі M; O — кез келген нүкте.',src:'11.4'},
+ {g:'app',s:'AM : MK = 2 : 1',ru:'Точка пересечения медиан делит медиану в отношении 2 : 1, считая от вершины.',kk:'Медианалардың қиылысу нүктесі медиананы төбеден бастап 2 : 1 қатынасында бөледі.',src:'11.4'},
+ {g:'app',s:'OC = (OA + λ·OB) / (1 + λ)',ru:'Точка C делит отрезок AB в отношении AC : CB = λ.',kk:'C нүктесі AB кесіндісін AC : CB = λ қатынасында бөледі.',src:'11.4'},
+ {g:'app',s:'x_C = (x_A + λ·x_B) / (1 + λ)',ru:'Координата точки, делящей отрезок в данном отношении; для y и z аналогично.',kk:'Кесіндіні берілген қатынаста бөлетін нүктенің координатасы; y және z үшін де осылай.',src:'11.4'},
+ {g:'app',s:'λ = 1',ru:'При λ = 1 точка делит отрезок пополам: OC = ½(OA + OB).',kk:'λ = 1 болса, нүкте кесіндіні тең бөледі: OC = ½(OA + OB).',src:'11.4'}
+];
+var TERMS=[
+ ['базис пространства','кеңістіктің базисі','11.4'],
+ ['разложение вектора','векторды жіктеу','11.4'],
+ ['коэффициенты разложения','жіктеу коэффициенттері','11.4'],
+ ['координаты вектора в базисе','вектордың базистегі координаталары','11.4'],
+ ['некомпланарные векторы','компланар емес векторлар','11.4'],
+ ['правило параллелепипеда','параллелепипед ережесі','11.4'],
+ ['диагональ параллелепипеда','параллелепипедтің диагоналі','11.4'],
+ ['центр параллелепипеда','параллелепипедтің центрі','11.4'],
+ ['точка пересечения медиан','медианалардың қиылысу нүктесі','11.4'],
+ ['определитель','анықтауыш','11.4'],
+ ['формулы Крамера','Крамер формулалары','11.4'],
+ ['единственность разложения','жіктеудің жалғыздығы','11.4']
+];
+TERMS.forEach(function(t){REF.push({g:'term',t:1,ru:t[0],kk:t[1],src:t[2]});});
+
+/* ---------- quiz ---------- */
+function Q(qru,qkk,o,wru,wkk,okk){return {q:{ru:qru,kk:qkk},o:{ru:o,kk:okk||o},a:0,w:{ru:wru,kk:wkk}};}
+var QUIZ=[
+ Q('Три вектора образуют базис пространства, если они:','Үш вектор кеңістіктің базисін құрайды, егер олар:',['некомпланарны','коллинеарны','равны по длине','перпендикулярны друг другу'],'Базис образуют любые три некомпланарных вектора (перпендикулярность не нужна).','Компланар емес кез келген үш вектор базис құрайды (перпендикулярлық қажет емес).',['компланар емес','коллинеар','ұзындықтары тең','өзара перпендикуляр']),
+ Q('Разложение вектора d по базису a, b, c:','d векторын a, b, c базисі бойынша жіктеу:',['существует и единственно','существует, но не единственно','может не существовать','единственно только для i, j, k'],'Теорема: для некомпланарных a, b, c разложение существует и единственно.','Теорема: компланар емес a, b, c үшін жіктеу бар және жалғыз.',['бар және жалғыз','бар, бірақ жалғыз емес','болмауы мүмкін','тек i, j, k үшін жалғыз']),
+ Q('Базис ли векторы i(1; 0; 0), j(0; 1; 0), k(0; 0; 1)?','i(1; 0; 0), j(0; 1; 0), k(0; 0; 1) векторлары базис па?',['да, Δ = 1','нет, Δ = 0','нет, они коллинеарны','нельзя определить'],'Δ = 1 ≠ 0, векторы некомпланарны.','Δ = 1 ≠ 0, векторлар компланар емес.',['иә, Δ = 1','жоқ, Δ = 0','жоқ, олар коллинеар','анықтау мүмкін емес']),
+ Q('Базис ли векторы a(1; 2; 3), b(2; 1; 0), c(3; 3; 3)?','a(1; 2; 3), b(2; 1; 0), c(3; 3; 3) векторлары базис па?',['нет: c = a + b, Δ = 0','да, Δ = 3','да, Δ = −3','нет: a ∥ b'],'c = a + b, значит, векторы компланарны и базиса не образуют.','c = a + b, демек векторлар компланар және базис құрамайды.',['жоқ: c = a + b, Δ = 0','иә, Δ = 3','иә, Δ = −3','жоқ: a ∥ b']),
+ Q('В параллелепипеде AB = a, AD = b, AA₁ = c. Тогда AC₁ равен:','Параллелепипедте AB = a, AD = b, AA₁ = c. Сонда AC₁ тең:',['a + b + c','a + b − c','a − b + c','−a + b + c'],'AC₁ = AB + BC + CC₁ = a + b + c.','AC₁ = AB + BC + CC₁ = a + b + c.'),
+ Q('В том же параллелепипеде вектор A₁C равен:','Сол параллелепипедте A₁C векторы тең:',['a + b − c','a + b + c','a − b + c','−a − b + c'],'A₁C = A₁A + AC = −c + a + b.','A₁C = A₁A + AC = −c + a + b.'),
+ Q('Центр O параллелепипеда: AO равен:','Параллелепипедтің O центрі: AO тең:',['½(a + b + c)','a + b + c','⅓(a + b + c)','½(a + b)'],'Диагональ AC₁ делится точкой O пополам.','AC₁ диагоналі O нүктесінде тең бөлінеді.'),
+ Q('p(2; 1; 0), q(1; −1; 3) в одном базисе. Найдите p + q.','p(2; 1; 0), q(1; −1; 3) бір базисте. p + q табыңдар.',['(3; 0; 3)','(1; 2; −3)','(2; −1; 0)','(3; 2; 3)'],'Координаты складываются: (2 + 1; 1 − 1; 0 + 3).','Координаталар қосылады: (2 + 1; 1 − 1; 0 + 3).'),
+ Q('Разложите d(5; 4; 3) по a(1; 1; 0), b(1; 0; 1), c(0; 1; 1).','d(5; 4; 3) векторын a(1; 1; 0), b(1; 0; 1), c(0; 1; 1) бойынша жіктеңдер.',['d = 3a + 2b + c','d = a + 2b + 3c','d = 2a + 3b + c','d = 3a + b + 2c'],'x + y = 5, x + z = 4, y + z = 3 даёт x = 3, y = 2, z = 1.','x + y = 5, x + z = 4, y + z = 3 жүйесінен x = 3, y = 2, z = 1.'),
+ Q('Точка пересечения медиан треугольника A(0; 0; 0), B(3; 3; 0), C(3; 0; 3):','A(0; 0; 0), B(3; 3; 0), C(3; 0; 3) үшбұрышы медианаларының қиылысу нүктесі:',['(2; 1; 1)','(3; 1; 1)','(1; 1; 2)','(2; 2; 1)'],'Среднее арифметическое координат вершин: (6/3; 3/3; 3/3).','Төбелер координаталарының орта арифметикалық мәні: (6/3; 3/3; 3/3).'),
+ Q('Точка C делит отрезок AB в отношении AC : CB = 2. Тогда OC равен:','C нүктесі AB кесіндісін AC : CB = 2 қатынасында бөледі. Сонда OC тең:',['⅓·OA + ⅔·OB','⅔·OA + ⅓·OB','½·OA + ½·OB','2·OA + OB'],'OC = (OA + 2·OB)/3.','OC = (OA + 2·OB)/3.'),
+ Q('Медиана делится точкой пересечения медиан в отношении (от вершины):','Медиана медианалардың қиылысу нүктесінде (төбеден бастап) қандай қатынаста бөлінеді:',['2 : 1','1 : 2','1 : 1','3 : 1'],'Точка пересечения медиан отстоит от вершины на ⅔ медианы.','Медианалардың қиылысу нүктесі төбеден медиананың ⅔ қашықтығында жатады.')
+];
+QUIZ.forEach(function(q,i){
+ var k=(i*3+1)%4;if(!k)return;
+ ['ru','kk'].forEach(function(L){var o=q.o[L],n=[],j;for(j=0;j<4;j++)n[(j+k)%4]=o[j];q.o[L]=n;});
+ q.a=(q.a+k)%4;
+});
+
+/* ---------- state ---------- */
+/* ---------- state ---------- */
+var pref=LS.get('coord4.prefs')||{};
+var TABS=['thm','box','app','sol','ref','qz'];
+var state={
+ lang:(pref.lang==='kk'||pref.lang==='ru')?pref.lang:'kk',
+ theme:(pref.theme==='dark'||pref.theme==='light')?pref.theme:((window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'),
+ tab:(TABS.indexOf(pref.tab)>=0)?pref.tab:'thm',
+ size:(pref.size===0||pref.size===1||pref.size===2)?pref.size:1,
+ views:{}, quiz:{i:0,sel:null,score:0,done:false}, ref:{q:'',g:'all'}
+};
+var UVALS=[1.08,1.36,1.7];
+function applySize(){
+ var u=UVALS[state.size],r=document.documentElement.style,t=T[state.lang];
+ r.setProperty('--u',u);r.setProperty('--k',1+(u-1)*.6);r.setProperty('--ul',1+(u-1)*.5);
+ $('#sizeSeg').setAttribute('aria-label',t.sizeGroup);
+ $$('#sizeSeg button').forEach(function(b){var i=+b.dataset.size;b.setAttribute('aria-pressed',String(i===state.size));b.setAttribute('aria-label',t.sizeNames[i]);b.title=t.sizeNames[i];});
+}
+function savePrefs(){LS.set('coord4.prefs',{lang:state.lang,theme:state.theme,tab:state.tab,size:state.size});}
+function view(id){
+ if(!state.views[id]){var it=ITEMS[id];state.views[id]={yaw:it.v0?it.v0.yaw:-.55,pitch:it.v0?it.v0.pitch:.5,mode:it.def,n:it.slider?it.slider.def:0};}
+ return state.views[id];
+}
+function tagOf(id){var t=ITEMS[id].tag;return typeof t==='string'?t:t[state.lang];}
+
+/* ---------- 3D rendering ---------- */
+var S=108,CX=210,CY=172;
+function proj(p,v){
+ var cy=Math.cos(v.yaw),sy=Math.sin(v.yaw),cp=Math.cos(v.pitch),sp=Math.sin(v.pitch);
+ var x1=p[0]*cy+p[2]*sy,z1=-p[0]*sy+p[2]*cy;
+ var y2=p[1]*cp-z1*sp,z2=p[1]*sp+z1*cp;
+ return {x:CX+x1*S,y:CY-y2*S,z:z2};
+}
+function f1(n){return n.toFixed(1);}
+function polySVG(p,v){
+ var cy=Math.cos(v.yaw),sy=Math.sin(v.yaw),cp=Math.cos(v.pitch),sp=Math.sin(v.pitch),i,R,c=[0,0,0];
+ R=p.V.map(function(q){var x1=q[0]*cy+q[2]*sy,z1=-q[0]*sy+q[2]*cy;return [x1,q[1]*cp-z1*sp,q[1]*sp+z1*cp];});
+ R.forEach(function(r){c[0]+=r[0];c[1]+=r[1];c[2]+=r[2];});
+ c=c.map(function(x){return x/R.length;});
+ var front=p.F.map(function(f){
+  var a=R[f[0]],b=R[f[1]],d=R[f[2]],u=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],w=[d[0]-a[0],d[1]-a[1],d[2]-a[2]];
+  var n=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]],fc=[0,0,0];
+  f.forEach(function(k){fc[0]+=R[k][0];fc[1]+=R[k][1];fc[2]+=R[k][2];});
+  fc=fc.map(function(x){return x/f.length;});
+  if(n[0]*(fc[0]-c[0])+n[1]*(fc[1]-c[1])+n[2]*(fc[2]-c[2])<0)n=[-n[0],-n[1],-n[2]];
+  return n[2]>1e-6;
+ });
+ var sc=R.map(function(r){return {x:CX+r[0]*S,y:CY-r[1]*S};});
+ var edges={},vis=R.map(function(){return false;});
+ p.F.forEach(function(f,fi){
+  for(i=0;i<f.length;i++){
+   var a=f[i],b=f[(i+1)%f.length],k=a<b?a+'-'+b:b+'-'+a;
+   if(!edges[k])edges[k]={a:a,b:b,vis:false};
+   if(front[fi]){edges[k].vis=true;vis[a]=true;vis[b]=true;}
+  }
+ });
+ var hid='',shown='',fills='',labels='',k,e;
+ for(k in edges){
+  e=edges[k];
+  var seg='<line x1="'+f1(sc[e.a].x)+'" y1="'+f1(sc[e.a].y)+'" x2="'+f1(sc[e.b].x)+'" y2="'+f1(sc[e.b].y)+'"';
+  if(e.vis)shown+=seg+' class="ln ln-ink" stroke-width="2"/>';
+  else hid+=seg+' class="ln ln-faint" stroke-width="1.3" stroke-dasharray="5 5"/>';
+ }
+ p.F.forEach(function(f,fi){
+  if(front[fi])fills+='<polygon class="pl-f" points="'+f.map(function(q){return f1(sc[q].x)+','+f1(sc[q].y);}).join(' ')+'"/>';
+ });
+ var mx=0,my=0;sc.forEach(function(s){mx+=s.x;my+=s.y;});mx/=sc.length;my/=sc.length;
+ sc.forEach(function(s,idx){
+  var dx=s.x-mx,dy=s.y-my,d=Math.sqrt(dx*dx+dy*dy)||1;
+  labels+='<text class="lbl'+(vis[idx]?'':' lbl-h')+'" x="'+f1(Math.max(12,Math.min(408,s.x+dx/d*15)))+'" y="'+f1(Math.max(12,Math.min(288,s.y+dy/d*15)))+'">'+p.names[idx]+'</text>';
+  if(vis[idx])labels+='<circle class="pt" cx="'+f1(s.x)+'" cy="'+f1(s.y)+'" r="3.6"/>';
+ });
+ return hid+fills+shown+(p.ov?renderPrims(p.ov,v):'')+labels;
+}
+function clampX(x){return Math.max(14,Math.min(406,x));}
+function clampY(y){return Math.max(14,Math.min(286,y));}
+function renderPrims(prims,v){
+ var items=prims.map(function(p){
+  if(p.k==='plane'){var q=p.pts.map(function(x){return proj(x,v)});return {p:p,q:q,z:q.reduce(function(s,a){return s+a.z},0)/q.length};}
+  if(p.k==='line'){var a=proj(p.a,v),b=proj(p.b,v);return {p:p,a:a,b:b,z:(a.z+b.z)/2+.25};}
+  if(p.k==='ang'){var o=proj(p.o,v);return {p:p,q:o,z:o.z+.35};}
+  var r=proj(p.p,v);return {p:p,q:r,z:r.z+.5};
+ }).sort(function(x,y){return x.z-y.z});
+ var shapes='',labels='';
+ function P2(a){return a.map(function(q){return f1(q.x)+','+f1(q.y);}).join(' ');}
+ items.forEach(function(it){
+  var p=it.p;
+  if(p.k==='plane'){
+   shapes+='<polygon class="pl-'+p.col+'" points="'+P2(it.q)+'"/>';
+   if(p.lab){
+    var cx=0,cy=0;it.q.forEach(function(a){cx+=a.x;cy+=a.y});cx/=it.q.length;cy/=it.q.length;
+    var c=it.q[p.li],dx=c.x-cx,dy=c.y-cy,d=Math.sqrt(dx*dx+dy*dy)||1;
+    labels+='<text class="lbl lbl-pl lbl-'+p.col+'" x="'+f1(clampX(c.x+dx/d*15))+'" y="'+f1(clampY(c.y+dy/d*15))+'">'+p.lab+'</text>';
+   }
+  }else if(p.k==='line'){
+   shapes+='<line class="ln ln-'+p.c+'" x1="'+f1(it.a.x)+'" y1="'+f1(it.a.y)+'" x2="'+f1(it.b.x)+'" y2="'+f1(it.b.y)+'" stroke-width="'+p.w+'"'+(p.d?' stroke-dasharray="5 5"':'')+'/>';
+   if(p.arrow){
+    var adx=it.b.x-it.a.x,ady=it.b.y-it.a.y,adl=Math.sqrt(adx*adx+ady*ady);
+    if(adl>1.5){var aux=adx/adl,auy=ady/adl,ahl=Math.min(12*(typeof ARW==='number'?ARW:1),adl*.7),ahw=ahl*.4,bx=it.b.x,by=it.b.y;
+     shapes+='<polygon class="ah ah-'+p.c+'" points="'+f1(bx)+','+f1(by)+' '+f1(bx-aux*ahl-auy*ahw)+','+f1(by-auy*ahl+aux*ahw)+' '+f1(bx-aux*ahl+auy*ahw)+','+f1(by-auy*ahl-aux*ahw)+'"/>';}
+   }
+   if(p.lab){
+    var lt=p.lt||.5,e=p.le==='a'?it.a:(p.le==='m'?{x:it.a.x+(it.b.x-it.a.x)*lt,y:it.a.y+(it.b.y-it.a.y)*lt}:it.b);
+    labels+='<text class="lbl lbl-ln" x="'+f1(clampX(e.x+p.lo[0]))+'" y="'+f1(clampY(e.y+p.lo[1]))+'">'+p.lab+'</text>';
+   }
+  }else if(p.k==='ang'){
+   var cs=[],th=Math.acos(Math.max(-1,Math.min(1,vdot(p.u,p.w)))),i,N=14,t,d2,ok=true;
+   if(p.sq){
+    var pa=vadd(p.o,vmul(p.u,p.r)),pb=vadd(pa,vmul(p.w,p.r)),pc=vadd(p.o,vmul(p.w,p.r));
+    var qs=[p.o,pa,pb,pc].map(function(x){return proj(x,v);});
+    shapes+='<polygon class="ang-f" points="'+P2(qs)+'"/><polyline class="ang-s" points="'+P2(qs.slice(1))+'"/>';
+   }else if(th>1e-3&&th<Math.PI-1e-3){
+    for(i=0;i<=N;i++){t=i/N;d2=vadd(vmul(p.u,Math.sin((1-t)*th)/Math.sin(th)),vmul(p.w,Math.sin(t*th)/Math.sin(th)));cs.push(proj(vadd(p.o,vmul(d2,p.r)),v));}
+    shapes+='<polygon class="ang-f" points="'+f1(it.q.x)+','+f1(it.q.y)+' '+P2(cs)+'"/><polyline class="ang-s" points="'+P2(cs)+'"/>';
+   }else ok=false;
+   if(p.lab&&ok){
+    var bs=vadd(p.u,p.w);
+    if(vlen(bs)>1e-3){var lp=proj(vadd(p.o,vmul(vunit(bs),p.r*(p.sq?2.3:1.55))),v);
+     labels+='<text class="lbl lbl-ang lbl-b" x="'+f1(clampX(lp.x))+'" y="'+f1(clampY(lp.y))+'">'+p.lab+'</text>';}
+   }
+  }else{
+   shapes+='<circle class="pt" cx="'+f1(it.q.x)+'" cy="'+f1(it.q.y)+'" r="4.6"/>';
+   labels+='<text class="lbl" x="'+f1(clampX(it.q.x+p.o[0]))+'" y="'+f1(clampY(it.q.y+p.o[1]))+'">'+p.lab+'</text>';
+  }
+ });
+ return shapes+labels;
+}
+function renderScene(prims,v){
+ var polyP=prims.filter(function(p){return p.k==='poly';})[0];
+ if(polyP)return polySVG(polyP,v);
+ return renderPrims(prims,v);
+}
+function drawFig(id){
+ if(id==='sol'){drawSol();return;}
+ var svg=$('svg[data-fig="'+id+'"]');if(!svg)return;
+ var it=ITEMS[id],v=view(id),L=state.lang,t=T[L];
+ svg.innerHTML=renderScene(it.build(v.mode,v),v);
+ var cap=$('[data-cap="'+id+'"]');
+ if(cap){
+  if(it.dyn)cap.textContent=it.dyn(v,L);
+  else{var m=it.modes.filter(function(x){return x.id===v.mode})[0];if(m&&m.cap)cap.textContent=m.cap[L];}
+ }
+ var cn=$('[data-counts="'+id+'"]');
+ if(cn&&it.poly){
+  var c=polyCounts(it.poly(v));
+  cn.innerHTML=c.map(function(x,i){return '<div class="count"><span>'+t.cntNames[i]+' ('+t.cntLetters[i]+')</span><b>'+x+'</b></div>';}).join('');
+ }
+}
+
+/* ---------- views ---------- */
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function cardHTML(id){
+ var it=ITEMS[id],L=state.lang,t=T[L],v=view(id),modes='';
+ if(it.modes.length>1){
+  modes='<div class="modes" role="group">'+it.modes.map(function(m){
+   return '<button type="button" class="mode" data-act="mode" data-id="'+id+'" data-mode="'+m.id+'" aria-pressed="'+(v.mode===m.id)+'">'+m[L]+'</button>';
+  }).join('')+'</div>';
+ }
+ var slider='';
+ if(it.slider){
+  slider='<label class="slider" for="n-'+id+'"><span>'+(it.slider.sym||'n')+' = <b id="nv-'+id+'">'+(it.slider.fmt?it.slider.fmt(v.n):v.n)+'</b>'+(it.slider.unit||'')+'</span><input type="range" id="n-'+id+'" data-id="'+id+'" min="'+it.slider.min+'" max="'+it.slider.max+'" value="'+v.n+'"></label>';
+ }
+ var proof='';
+ if(it.proof){
+  proof='<details class="proof"><summary>'+t.proof+'</summary><ol>'+it.proof.map(function(s){
+   return '<li>'+esc(s[L])+(s.ref?s.ref.map(function(r){return '<span class="ref">'+esc(tagOf(r))+'</span>';}).join(''):'')+'</li>';
+  }).join('')+'</ol></details>';
+ }
+ var defs=it.defs?'<ul class="defs">'+it.defs[L].map(function(d){return '<li>'+esc(d)+'</li>';}).join('')+'</ul>':'';
+ var extra=it.extra?'<p class="extra"><b>'+t.more+'.</b> '+esc(it.extra[L])+'</p>':'';
+ return '<article class="card" id="card-'+id+'">'+
+  '<div class="c-text">'+
+   '<div class="c-head"><span class="tag">'+esc(tagOf(id))+'</span><h2>'+it.title[L]+'</h2></div>'+
+   '<p class="stmt">'+it.stmt[L]+'</p>'+defs+
+   '<p class="sym"><small>'+t.sym+'</small>'+it.sym[L]+'</p>'+extra+
+   '<div class="real"><small>'+t.real+'</small><p>'+it.real[L]+'</p></div>'+
+   proof+
+  '</div>'+
+  '<div class="c-fig">'+
+   '<figure class="fig"><svg data-fig="'+id+'" viewBox="0 0 420 300" role="img" tabindex="0" aria-label="'+esc(it.title[L])+'"></svg>'+
+   '<figcaption data-cap="'+id+'"></figcaption></figure>'+
+   (it.counts?'<div class="counts" data-counts="'+id+'"></div>':'')+
+   modes+slider+
+   '<div class="fig-foot"><span>'+t.hint+'</span><button type="button" class="link-btn" data-act="reset" data-id="'+id+'">'+t.reset+'</button></div>'+
+   '<div class="work" aria-hidden="true"><small>'+(state.lang==='ru'?'Место для решения':'Шешуге арналған орын')+'</small></div>'+
+  '</div></article>';
+}
+function legendHTML(){
+ var L=state.lang;
+ return '<details class="legend"><summary>'+T[L].notation+'</summary><ul class="legend-g">'+
+  LEGEND.map(function(r){return '<li><b>'+r[0]+'</b><span>'+r[1][L]+'</span></li>'}).join('')+'</ul></details>';
+}
+function pick(x,L){return (x&&typeof x==='object')?x[L]:x;}
+function refMatch(e,L,q){
+ if(!q)return true;
+ var hay=[pick(e.s,'ru'),pick(e.s,'kk'),e.ru,e.kk,pick(e.ex,'ru'),pick(e.ex,'kk')].join(' ').toLowerCase();
+ return hay.indexOf(q.toLowerCase())>=0;
+}
+function refCard(e,L,t){
+ var top;
+ if(e.t){
+  var other=L==='ru'?'kk':'ru';
+  top='<div class="rc-top"><div class="rc-term">'+esc(e[L])+'</div><span class="rc-src">'+esc(e.src)+'</span></div><p class="rc-alt">'+(other==='ru'?'рус':'қаз')+': '+esc(e[other])+'</p>';
+  return '<div class="rc">'+top+'</div>';
+ }
+ var s=pick(e.s,L),ex=pick(e.ex,L),src=pick(e.src,L);
+ return '<div class="rc"><div class="rc-top"><button type="button" class="symbtn" data-act="copy" data-sym="'+esc(s).replace(/"/g,'&quot;')+'" aria-label="'+esc(t.copied)+': '+esc(s).replace(/"/g,'&quot;')+'">'+esc(s)+'</button>'+
+  '<span class="rc-src">'+(src==='app'?(L==='ru'?'в приложении':'қосымшада'):esc(src))+'</span></div>'+
+  '<p class="rc-txt">'+esc(e[L])+'</p>'+(ex?'<p class="rc-ex">'+esc(ex)+'</p>':'')+'</div>';
+}
+function refGridHTML(){
+ var L=state.lang,t=T[L],q=state.ref.q.trim(),g=state.ref.g,out='',any=false;
+ GROUPS.forEach(function(gr){
+  if(g!=='all'&&g!==gr.id)return;
+  var list=REF.filter(function(e){return e.g===gr.id&&refMatch(e,L,q);});
+  if(!list.length)return;
+  any=true;
+  out+='<section class="rgroup"><h3>'+gr[L]+'</h3><div class="ref-grid">'+list.map(function(e){return refCard(e,L,t);}).join('')+'</div></section>';
+ });
+ return any?out:'<p class="empty">'+t.empty+'</p>';
+}
+function refHTML(){
+ var L=state.lang,t=T[L];
+ var chips='<button type="button" class="mode" data-act="rgroup" data-g="all" aria-pressed="'+(state.ref.g==='all')+'">'+t.all+'</button>'+
+  GROUPS.map(function(gr){return '<button type="button" class="mode" data-act="rgroup" data-g="'+gr.id+'" aria-pressed="'+(state.ref.g===gr.id)+'">'+gr[L]+'</button>';}).join('');
+ return '<div class="stack"><p class="intro">'+t.intro.ref+'</p>'+
+  '<div class="ref-tools"><input type="search" id="refq" class="search" placeholder="'+esc(t.search)+'" value="'+esc(state.ref.q).replace(/"/g,'&quot;')+'" autocomplete="off"><div class="chips" role="group">'+chips+'</div></div>'+
+  '<div id="refGrid" style="display:grid;gap:18px">'+refGridHTML()+'</div><p class="src-note">'+t.srcNote+'</p></div>';
+}
+function quizHTML(){
+ var L=state.lang,t=T[L],q=state.quiz,n=QUIZ.length;
+ if(q.done){
+  var msg=q.score>=n-1?t.r5:(q.score>=Math.ceil(n*.6)?t.r3:t.r0);
+  return '<section class="card quiz"><div class="q-n">'+t.result+'</div><div class="score">'+q.score+' '+t.of+' '+n+'</div><p class="q-t">'+msg+'</p>'+
+   '<button type="button" class="btn" data-act="qrestart">'+t.again+'</button></section>';
+ }
+ var it=QUIZ[q.i],dots='',i;
+ for(i=0;i<n;i++)dots+='<i class="'+(i<=q.i?'on':'')+'"></i>';
+ var opts=it.o[L].map(function(o,i){
+  var cls='opt',dis='';
+  if(q.sel!==null){dis=' disabled';if(i===it.a)cls+=' ok';else if(i===q.sel)cls+=' bad';}
+  return '<button type="button" class="'+cls+'" data-act="qpick" data-i="'+i+'"'+dis+'><span class="k">'+String.fromCharCode(65+i)+'</span><span>'+o+'</span></button>';
+ }).join('');
+ var fb='';
+ if(q.sel!==null){
+  var good=q.sel===it.a;
+  fb='<p class="fb" role="status"><b class="'+(good?'ok':'bad')+'">'+(good?t.ok:t.bad)+'</b> '+it.w[L]+'</p>'+
+   '<button type="button" class="btn" data-act="qnext">'+(q.i===n-1?t.finish:t.next)+'</button>';
+ }
+ return '<section class="card quiz"><div class="prog" aria-hidden="true">'+dots+'</div>'+
+  '<div class="q-n">'+t.qOf+' '+(q.i+1)+' '+t.of+' '+n+'</div><h2 class="q-t">'+it.q[L]+'</h2><div class="opts">'+opts+'</div>'+fb+'</section>';
+}
+function renderView(){
+ var L=state.lang,t=T[L],h='',tab=state.tab;
+ if(LIST[tab]){
+  h='<div class="stack"><p class="intro">'+t.intro[tab]+'</p>'+(tab==='thm'?legendHTML():'')+LIST[tab].map(cardHTML).join('')+'<p class="src-note">'+t.srcNote+'</p></div>';
+ }else if(tab==='sol')h=solHTML();
+ else if(tab==='ref')h=refHTML();
+ else h='<div class="stack">'+quizHTML()+'</div>';
+ $('#view').innerHTML=h;
+ (LIST[tab]||[]).forEach(drawFig);
+ if(tab==='sol')solAfterRender();
+}
+function renderTabs(){
+ var t=T[state.lang];
+ $('#tabs').innerHTML=TABS.map(function(k){
+  return '<button type="button" class="tab" role="tab" data-act="tab" data-tab="'+k+'" aria-selected="'+(state.tab===k)+'">'+t.tabs[k]+'</button>';
+ }).join('');
+}
+var ICON={
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+ moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+ pen:'<path d="M4 20l1-4L16.5 4.5a2 2 0 0 1 3 3L8 19l-4 1z"/><path d="M14.5 6.5l3 3"/>',
+ eraser:'<path d="M9 19h11"/><path d="M5.6 15.4l8.8-8.8a2 2 0 0 1 2.8 0l2.2 2.2a2 2 0 0 1 0 2.8L12.5 19H9.4a2 2 0 0 1-1.4-.6l-2.4-2.4a1 1 0 0 1 0-1.4z"/>',
+ line:'<path d="M5 19L19 5"/><circle cx="5" cy="19" r="1.7"/><circle cx="19" cy="5" r="1.7"/>',
+ undo:'<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>',
+ trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>'
+};
+function svgI(n){return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICON[n]+'</svg>';}
+function renderTheme(){
+ var t=T[state.lang],b=$('#themeBtn');
+ document.documentElement.setAttribute('data-theme',state.theme);
+ b.innerHTML=svgI(state.theme==='dark'?'sun':'moon');
+ var lab=state.theme==='dark'?t.toLight:t.toDark;
+ b.setAttribute('aria-label',lab);b.setAttribute('title',lab);
+}
+
+/* ---------- pen / ink layer ---------- */
+var ink=$('#ink'),ctx=ink.getContext('2d'),dpr=1;
+var penStore=LS.get('coord4.ink')||{};
+var pen={tool:'off',color:'p1',size:1,armed:false};
+var SIZES=[2.2,4,7];
+var strokes=[],cur=null,erasing=false,armTimer=null;
+function penKey(){return state.lang+'|'+state.tab;}
+function loadStrokes(){var k=penKey();if(!Array.isArray(penStore[k]))penStore[k]=[];strokes=penStore[k];}
+function saveInk(){LS.set('coord4.ink',penStore);}
+function colorOf(c){return getComputedStyle(document.documentElement).getPropertyValue('--pen-'+c.slice(1)).trim()||'#1b3fd0';}
+function sizeInk(){
+ var v=$('#view'),w=v.clientWidth,h=v.clientHeight;
+ if(!w||!h)return;
+ dpr=Math.min(window.devicePixelRatio||1,1.5);
+ ink.width=Math.round(w*dpr);ink.height=Math.round(h*dpr);
+ ink.style.width=w+'px';ink.style.height=h+'px';
+ drawAll();
+}
+function setLine(s){
+ var col=colorOf(s.c);
+ ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=s.w;ctx.lineCap='round';ctx.lineJoin='round';
+}
+function drawStroke(s){
+ var w=ink.clientWidth,p=s.p.map(function(a){return [a[0]*w,a[1]]});
+ setLine(s);
+ if(p.length===1){ctx.beginPath();ctx.arc(p[0][0],p[0][1],s.w/2,0,6.2832);ctx.fill();return;}
+ ctx.beginPath();ctx.moveTo(p[0][0],p[0][1]);
+ for(var i=1;i<p.length-1;i++){ctx.quadraticCurveTo(p[i][0],p[i][1],(p[i][0]+p[i+1][0])/2,(p[i][1]+p[i+1][1])/2);}
+ var l=p[p.length-1];ctx.lineTo(l[0],l[1]);ctx.stroke();
+}
+function drawAll(){
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+ ctx.clearRect(0,0,ink.clientWidth,ink.clientHeight);
+ strokes.forEach(drawStroke);
+}
+function pos(e){var r=ink.getBoundingClientRect();return [(e.clientX-r.left)/r.width,e.clientY-r.top];}
+function strokeHit(s,x,y,R,w){
+ if(s.line){var ax=s.p[0][0]*w,ay=s.p[0][1],bx=s.p[1][0]*w,by=s.p[1][1],vx=bx-ax,vy=by-ay,L2=vx*vx+vy*vy,t=L2?Math.max(0,Math.min(1,((x-ax)*vx+(y-ay)*vy)/L2)):0,px=ax+t*vx-x,py=ay+t*vy-y;return px*px+py*py<R*R;}
+ return s.p.some(function(a){var dx=a[0]*w-x,dy=a[1]-y;return dx*dx+dy*dy<R*R;});
+}
+function eraseAt(e){
+ var r=ink.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,R=15,n=strokes.length;
+ for(var i=strokes.length-1;i>=0;i--){
+  if(strokeHit(strokes[i],x,y,R,r.width))strokes.splice(i,1);
+ }
+ if(strokes.length!==n)drawAll();
+}
+ink.addEventListener('pointerdown',function(e){
+ if(pen.tool==='off')return;
+ e.preventDefault();
+ try{ink.setPointerCapture(e.pointerId);}catch(x){}
+ if(pen.tool==='line'){cur={c:pen.color,w:SIZES[pen.size],p:[pos(e),pos(e)],line:1};strokes.push(cur);drawAll();return;}
+ if(pen.tool==='pen'){
+  cur={c:pen.color,w:SIZES[pen.size],p:[pos(e)]};strokes.push(cur);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  var q=cur.p[0];setLine(cur);ctx.beginPath();ctx.arc(q[0]*ink.clientWidth,q[1],cur.w/2,0,6.2832);ctx.fill();
+ }else{erasing=true;eraseAt(e);}
+});
+ink.addEventListener('pointermove',function(e){
+ if(cur&&cur.line){var p0=pos(e),a0=cur.p[0],w0=ink.clientWidth,ddx=(p0[0]-a0[0])*w0,ddy=p0[1]-a0[1],g0=Math.atan2(Math.abs(ddy),Math.abs(ddx))/D;if(g0<3)p0[1]=a0[1];else if(g0>87)p0[0]=a0[0];cur.p[1]=p0;drawAll();return;}
+ if(cur){
+  var p=pos(e),l=cur.p[cur.p.length-1],w=ink.clientWidth,dx=(p[0]-l[0])*w,dy=p[1]-l[1];
+  if(dx*dx+dy*dy<2.25)return;
+  cur.p.push(p);
+  ctx.setTransform(dpr,0,0,dpr,0,0);setLine(cur);
+  ctx.beginPath();ctx.moveTo(l[0]*w,l[1]);ctx.lineTo(p[0]*w,p[1]);ctx.stroke();
+ }else if(erasing){eraseAt(e);}
+});
+function endInk(){
+ if(cur){cur=null;drawAll();saveInk();}
+ if(erasing){erasing=false;saveInk();}
+}
+ink.addEventListener('pointerup',endInk);
+ink.addEventListener('pointercancel',endInk);
+
+function toast(msg){
+ var el=$('#toast');el.textContent=msg;el.hidden=false;
+ clearTimeout(toast.t);toast.t=setTimeout(function(){el.hidden=true;},3200);
+}
+function renderPen(){
+ var t=T[state.lang];
+ var colors=['p1','p2','p3'].map(function(c,i){
+  return '<button type="button" class="tool sw" data-color="'+c+'" aria-pressed="'+(pen.tool==='pen'&&pen.color===c)+'" aria-label="'+t['c'+(i+1)]+'" title="'+t['c'+(i+1)]+'"><i class="dot" style="background:var(--pen-'+(i+1)+')"></i></button>';
+ }).join('');
+ var sz=Math.round(SIZES[pen.size]*1.6+4);
+ $('#penWrap').innerHTML='<div class="pen-bar" role="toolbar" aria-label="'+t.penGroup+'">'+
+  '<button type="button" class="tool" data-tool="pen" aria-pressed="'+(pen.tool==='pen')+'" aria-label="'+t.pen+'" title="'+t.pen+'">'+svgI('pen')+'</button>'+
+  '<button type="button" class="tool" data-tool="eraser" aria-pressed="'+(pen.tool==='eraser')+'" aria-label="'+t.eraser+'" title="'+t.eraser+'">'+svgI('eraser')+'</button>'+
+  '<button type="button" class="tool" data-tool="line" aria-pressed="'+(pen.tool==='line')+'" aria-label="'+t.lineTool+'" title="'+t.lineTool+'">'+svgI('line')+'</button>'+
+  '<span class="sep"></span>'+colors+
+  '<button type="button" class="tool" data-act="size" aria-label="'+t.size+'" title="'+t.size+'"><i class="dot" style="width:'+sz+'px;height:'+sz+'px"></i></button>'+
+  '<span class="sep"></span>'+
+  '<button type="button" class="tool" data-act="undo" aria-label="'+t.undo+'" title="'+t.undo+'">'+svgI('undo')+'</button>'+
+  '<button type="button" class="tool'+(pen.armed?' armed':'')+'" data-act="clear" aria-label="'+(pen.armed?t.clearArmed:t.clear)+'" title="'+(pen.armed?t.clearArmed:t.clear)+'">'+svgI('trash')+'</button>'+
+  '</div>';
+ document.body.setAttribute('data-tool',pen.tool);
+}
+
+/* ---------- events ---------- */
+function setTool(name){
+ var t=T[state.lang];
+ pen.tool=(pen.tool===name)?'off':name;
+ renderPen();
+ if(pen.tool==='pen')toast(t.penOn);else if(pen.tool==='eraser')toast(t.eraserOn);else if(pen.tool==='line')toast(t.lineOn);
+}
+function copySym(s){
+ var t=T[state.lang];
+ function ok(){toast(t.copied+': '+s);}
+ function fail(){toast(t.copyFail);}
+ try{
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(s).then(ok,fail);}else fail();
+ }catch(e){fail();}
+}
+document.addEventListener('click',function(e){
+ var el=e.target.closest('button');if(!el)return;
+ var t=T[state.lang];
+ if(el.dataset.lang){
+  state.lang=el.dataset.lang;savePrefs();fullRender();return;
+ }
+ if(el.dataset.size!==undefined&&el.closest('#sizeSeg')){state.size=+el.dataset.size;savePrefs();applySize();requestAnimationFrame(function(){sizeInk();drawAll();});return;}
+ if(el.dataset.tool){setTool(el.dataset.tool);return;}
+ if(el.dataset.color){pen.color=el.dataset.color;pen.tool='pen';renderPen();return;}
+ var act=el.dataset.act;if(!act)return;
+ if(act==='theme'){state.theme=state.theme==='dark'?'light':'dark';savePrefs();renderTheme();requestAnimationFrame(drawAll);}
+ else if(act==='tab'){state.tab=el.dataset.tab;savePrefs();fullRender();window.scrollTo(0,0);}
+ else if(act==='mode'){
+  var v=view(el.dataset.id),nm=el.dataset.mode;
+  if(nm==='net'){v.yaw=0;v.pitch=Math.PI/2;}
+  else if(v.mode==='net'){v.yaw=-.55;v.pitch=.5;}
+  v.mode=nm;
+  $$('[data-act="mode"][data-id="'+el.dataset.id+'"]').forEach(function(b){b.setAttribute('aria-pressed',String(b===el));});
+  drawFig(el.dataset.id);
+ }
+ else if(act==='reset'){var v2=view(el.dataset.id);var it0=ITEMS[el.dataset.id];v2.yaw=it0.v0?it0.v0.yaw:-.55;v2.pitch=it0.v0?it0.v0.pitch:.5;drawFig(el.dataset.id);}
+ else if(act==='rgroup'){
+  state.ref.g=el.dataset.g;
+  $$('[data-act="rgroup"]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.g===state.ref.g));});
+  $('#refGrid').innerHTML=refGridHTML();requestAnimationFrame(sizeInk);
+ }
+ else if(act==='copy'){copySym(el.dataset.sym);}
+ else if(act==='qpick'){
+  var q=state.quiz;if(q.sel!==null)return;
+  q.sel=+el.dataset.i;if(q.sel===QUIZ[q.i].a)q.score++;renderView();sizeInk();
+ }
+ else if(act==='qnext'){
+  var qq=state.quiz;
+  if(qq.i===QUIZ.length-1)qq.done=true;else{qq.i++;qq.sel=null;}
+  renderView();sizeInk();
+ }
+ else if(act==='qrestart'){state.quiz={i:0,sel:null,score:0,done:false};renderView();sizeInk();}
+ else if(act==='size'){pen.size=(pen.size+1)%SIZES.length;renderPen();}
+ else if(act==='undo'){strokes.pop();drawAll();saveInk();}
+ else if(act==='clear'){
+  if(pen.armed){strokes.length=0;drawAll();saveInk();pen.armed=false;clearTimeout(armTimer);renderPen();toast(t.cleared);}
+  else{pen.armed=true;renderPen();toast(t.clearArmed);clearTimeout(armTimer);armTimer=setTimeout(function(){pen.armed=false;renderPen();},3000);}
+ }
+});
+document.addEventListener('input',function(e){
+ var el=e.target;
+ if(el.id==='refq'){state.ref.q=el.value;$('#refGrid').innerHTML=refGridHTML();requestAnimationFrame(sizeInk);}
+ else if(el.type==='range'&&el.dataset.id){
+  var v=view(el.dataset.id);v.n=+el.value;
+  var nv=$('#nv-'+el.dataset.id);if(nv){var sl=ITEMS[el.dataset.id].slider;nv.textContent=sl&&sl.fmt?sl.fmt(v.n):v.n;}
+  drawFig(el.dataset.id);
+ }
+});
+
+/* drag to rotate figures */
+var drag=null;
+document.addEventListener('pointerdown',function(e){
+ var s=e.target.closest&&e.target.closest('svg[data-fig]');if(!s)return;
+ drag={id:s.dataset.fig,x:e.clientX,y:e.clientY,pid:e.pointerId,svg:s};
+ try{s.setPointerCapture(e.pointerId);}catch(x){}
+ s.classList.add('grab');
+});
+document.addEventListener('pointermove',function(e){
+ if(!drag||e.pointerId!==drag.pid)return;
+ var v=view(drag.id),dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+ drag.x=e.clientX;drag.y=e.clientY;
+ v.yaw+=dx*.011;
+ if(e.pointerType==='mouse')v.pitch=Math.max(-.25,Math.min(Math.PI/2,v.pitch+dy*.01));
+ drawFig(drag.id);
+});
+function endDrag(e){if(drag&&e.pointerId===drag.pid){drag.svg.classList.remove('grab');drag=null;}}
+document.addEventListener('pointerup',endDrag);
+document.addEventListener('pointercancel',endDrag);
+document.addEventListener('keydown',function(e){
+ var s=e.target.closest&&e.target.closest('svg[data-fig]');if(!s)return;
+ var v=view(s.dataset.fig),k=e.key,h=true;
+ if(k==='ArrowLeft')v.yaw-=.12;else if(k==='ArrowRight')v.yaw+=.12;
+ else if(k==='ArrowUp')v.pitch=Math.min(Math.PI/2,v.pitch+.08);else if(k==='ArrowDown')v.pitch=Math.max(-.25,v.pitch-.08);
+ else h=false;
+ if(h){e.preventDefault();drawFig(s.dataset.fig);}
+});
+
+/* ================= solver UI ================= */
+var SOLT={
+ ru:{showSol:'Показать решение',hideSol:'Скрыть решение',task0:'Условие',mSolve:'Решатель',mMatch:'Задания на соответствие',mSets:'Наборы заданий',mLeft:'Левый столбец',mRight:'Правый столбец',mHelp:'Нажмите на карточку слева, затем на подходящую карточку справа. Нажмите на уже соединённую карточку, чтобы разъединить пару.',mCheck:'Проверить',mReset:'Начать заново',mAll:'Все пары верны.',mFix:'Исправьте пары с ✗ и проверьте ещё раз.',kind:'Что найти',vals:'Данные',ex:'Примеры из учебника',ans:'Ответ',sol:'Решение',cap:'Искомые точки и векторы выделены цветом и толстой линией.',bad:'Проверьте данные',dims:'Размеры параллелепипеда',v1:'Первая вершина',v2:'Вторая вершина',DC:'DC',DA:'DA',DD:'DD₁',dimh:'DC лежит на Ox, DA — на Oy, DD₁ — на Oz'},
+ kk:{showSol:'Шешуін көрсету',hideSol:'Шешуін жасыру',task0:'Шарты',mSolve:'Шешуші',mMatch:'Сәйкестендіру тапсырмалары',mSets:'Тапсырмалар жиынтығы',mLeft:'Сол жақ баған',mRight:'Оң жақ баған',mHelp:'Солдағы карточканы, сонан соң оңдағы сәйкес карточканы басыңыз. Жұпты ажырату үшін қосылған карточканы қайта басыңыз.',mCheck:'Тексеру',mReset:'Қайта бастау',mAll:'Барлық жұп дұрыс.',mFix:'✗ белгілі жұптарды түзетіп, қайта тексеріңіз.',kind:'Нені табу керек',vals:'Берілгендер',ex:'Оқулықтағы мысалдар',ans:'Жауабы',sol:'Шешуі',cap:'Ізделінді нүктелер мен векторлар түспен және қалың сызықпен көрсетілген.',bad:'Деректерді тексеріңіз',dims:'Параллелепипедтің өлшемдері',v1:'Бірінші төбе',v2:'Екінші төбе',DC:'DC',DA:'DA',DD:'DD₁',dimh:'DC — Ox осінде, DA — Oy осінде, DD₁ — Oz осінде жатыр'}
+};
+state.sol=null;
+ITEMS.sol={v0:{yaw:-.35,pitch:.35},def:'x',modes:[]};
+function solInit(){
+ if(state.sol)return;
+ var e=SOLEX[0];
+ state.sol={kind:e.kind,vals:JSON.parse(JSON.stringify(e.vals)),ex:e.id};
+}
+function solKindSet(k){var s=state.sol;s.kind=k;s.vals=JSON.parse(JSON.stringify(CDEF[k]));s.ex=null;}
+function numInput(key,idx,label,val,min){
+ return '<label class="sol-n"><span>'+label+' =</span><input type="number" inputmode="decimal" step="any"'+(min?' min="0.01"':'')+' class="sol-in" data-key="'+key+'" data-i="'+idx+'" value="'+val+'" aria-label="'+esc(label)+'"></label>';
+}
+function solControls(){
+ var s=state.sol,L=state.lang,t=SOLT[L],h='',i;
+ h+='<div class="sol-f"><label for="sol-kind">'+t.kind+'</label><select id="sol-kind">'+CKINDS.map(function(q){return '<option value="'+q.id+'"'+(q.id===s.kind?' selected':'')+'>'+q[L]+'</option>';}).join('')+'</select></div>';
+ if(s.kind==='box'){
+  var v=s.vals;
+  h+='<div class="sol-f"><label>'+t.dims+'</label><div class="sol-par">'+numInput('p',0,t.DC,v.p,1)+numInput('q',0,t.DA,v.q,1)+numInput('r',0,t.DD,v.r,1)+'</div><small class="sol-hint">'+t.dimh+'</small></div>';
+  var opts=function(cur){return CVK.map(function(k){return '<option value="'+k+'"'+(k===cur?' selected':'')+'>'+vname(k)+'</option>';}).join('');};
+  h+='<div class="sol-objs"><fieldset class="sol-o"><legend>'+t.vals+'</legend><label class="sol-v"><span>'+t.v1+'</span><select class="sol-sel" data-key="P">'+opts(v.P)+'</select></label><label class="sol-v"><span>'+t.v2+'</span><select class="sol-sel" data-key="Q">'+opts(v.Q)+'</select></label></fieldset></div>';
+ }else{
+  h+='<div class="sol-objs">'+CFLD[s.kind].map(function(f){
+   var key=f[0],nm=f[1];
+   if(f[2]==='n')return '<fieldset class="sol-o"><legend>'+nm+'</legend>'+numInput(key,0,nm,s.vals[key])+'</fieldset>';
+   return '<fieldset class="sol-o"><legend>'+nm+'</legend>'+['x','y','z'].map(function(ax,i2){return numInput(key,i2,ax,s.vals[key][i2]);}).join('')+'</fieldset>';
+  }).join('')+'</div>';
+ }
+ h+='<div class="sol-f"><label>'+t.ex+'</label><div class="modes" role="group">'+SOLEX.map(function(e){
+  return '<button type="button" class="mode" data-act="solex" data-id="'+e.id+'" aria-pressed="'+(s.ex===e.id)+'">'+(typeof e.tag==='object'?e.tag[L]:e.tag)+' · '+e[L]+'</button>';
+ }).join('')+'</div></div>';
+ return h;
+}
+function cTask(kind,V){
+ var L=state.lang,a=V.k1,b=V.k2,c3=V.k3,d4=V.k4,c=function(x){return cs(x);};
+ var A=a?c(a):'',B=b?c(b):'',C3=c3?c(c3):'',D4=d4?c(d4):'',l=fmtN(V.u===undefined?0:V.u,3);
+ var q={
+  basis:T2('Образуют ли векторы a'+A+', b'+B+', c'+C3+' базис пространства?','a'+A+', b'+B+', c'+C3+' векторлары кеңістіктің базисін құра ма?'),
+  dec3:T2('Разложите вектор d'+D4+' по векторам a'+A+', b'+B+', c'+C3+'.','d'+D4+' векторын a'+A+', b'+B+', c'+C3+' векторлары бойынша жіктеңдер.'),
+  ops:T2('Векторы p'+A+' и q'+B+' заданы координатами в одном базисе. Найдите p + q, p − q, λ·p и λ·p − q при λ = '+l+'.','p'+A+' және q'+B+' векторлары бір базисте координаталарымен берілген. λ = '+l+' болғанда p + q, p − q, λ·p және λ·p − q табыңдар.'),
+  cent:T2('Найдите точку пересечения медиан треугольника с вершинами A'+A+', B'+B+', C'+C3+'.','Төбелері A'+A+', B'+B+', C'+C3+' болатын үшбұрыш медианаларының қиылысу нүктесін табыңдар.'),
+  div:T2('Точка C делит отрезок AB в отношении AC : CB = '+l+'. Найдите координаты C, если A'+A+', B'+B+'.','C нүктесі AB кесіндісін AC : CB = '+l+' қатынасында бөледі. A'+A+', B'+B+' болса, C нүктесінің координаталарын табыңдар.'),
+  pbox:T2('В параллелепипеде ABCDA₁B₁C₁D₁ AB = a'+A+', AD = b'+B+', AA₁ = c'+C3+'. Найдите AC₁, A₁C, BD₁, DB₁, центр и объём.','ABCDA₁B₁C₁D₁ параллелепипедінде AB = a'+A+', AD = b'+B+', AA₁ = c'+C3+'. AC₁, A₁C, BD₁, DB₁, центрін және көлемін табыңдар.')
+ }[kind];
+ return q[L];
+}
+function solTaskHTML(){
+ var s=state.sol,L=state.lang,t=SOLT[L],ex=SOLEX.filter(function(e){return e.id===s.ex;})[0];
+ var tag=ex?'<span class="tag">'+esc(typeof ex.tag==='object'?ex.tag[L]:ex.tag)+'</span> ':'';
+ return '<div class="m-task"><small>'+tag+t.task0+'</small><p>'+esc(String(cTask(s.kind,s.vals)).replace(/(^|[\s(;])-(?=\d)/g,'$1−'))+'</p></div>';
+}
+function mxNum(x){return fmtN(x,3).replace('-','−');}
+function mxPn(x){return x<0?'('+mxNum(x)+')':mxNum(x);}
+function mxMat(rows,hl){
+ var n=rows[0].length;
+ return '<span class="mx"><span class="mx-g" style="grid-template-columns:repeat('+n+',auto)">'+rows.map(function(r,i){return r.map(function(v){return '<span'+(hl&&i===0?' class="mx-hl"':'')+'>'+(typeof v==='number'?mxNum(v):v)+'</span>';}).join('');}).join('')+'</span></span>';
+}
+function mxLine(h){return '<div class="mxl">'+h+'</div>';}
+function mxHTML(m){
+ var r=m.r,a=r[0],b=r[1],c=r[2],L=state.lang,D=det3(a,b,c),h='<div class="mxb">';
+ var m1=b[1]*c[2]-b[2]*c[1],m2=b[0]*c[2]-b[2]*c[0],m3=b[0]*c[1]-b[1]*c[0];
+ var hl=function(x){return '<b class="mx-hl">'+mxPn(x)+'</b>';};
+ var q1='('+mxPn(b[1])+'·'+mxPn(c[2])+' − '+mxPn(b[2])+'·'+mxPn(c[1])+')',q2='('+mxPn(b[0])+'·'+mxPn(c[2])+' − '+mxPn(b[2])+'·'+mxPn(c[0])+')',q3='('+mxPn(b[0])+'·'+mxPn(c[1])+' − '+mxPn(b[1])+'·'+mxPn(c[0])+')';
+ if(!m.compact)h+='<p class="mxn">'+(L==='ru'?'Раскрываем по первой строке, знаки чередуются: + − +. Для каждого числа первой строки вычёркиваем его строку и столбец — остаётся определитель 2×2. Правило для 2×2:':'Бірінші жол бойынша ашамыз, таңбалары кезектеседі: + − +. Бірінші жолдың әр саны үшін оның жолы мен бағанын сызып тастаймыз — 2×2 анықтауыш қалады. 2×2 ережесі:')+'</p>'+mxLine(mxMat([['p','q'],['r','s']])+' = p·s − q·r');
+ h+=mxLine('<b>'+(m.name||'Δ')+'</b> = '+mxMat(r,true));
+ if(!m.compact)h+=mxLine('= '+hl(a[0])+' · '+mxMat([[b[1],b[2]],[c[1],c[2]]])+' − '+hl(a[1])+' · '+mxMat([[b[0],b[2]],[c[0],c[2]]])+' + '+hl(a[2])+' · '+mxMat([[b[0],b[1]],[c[0],c[1]]]));
+ h+=mxLine('= '+hl(a[0])+' · '+q1+' − '+hl(a[1])+' · '+q2+' + '+hl(a[2])+' · '+q3);
+ h+=mxLine('= '+hl(a[0])+' · '+mxPn(m1)+' − '+hl(a[1])+' · '+mxPn(m2)+' + '+hl(a[2])+' · '+mxPn(m3)+' = <b>'+mxNum(D)+'</b>');
+ return h+'</div>';
+}
+
+function solOutHTML(out){
+ var L=state.lang,t=SOLT[L];
+ if(!out.ok)return '<p class="fb" role="status"><b class="bad">'+t.bad+'.</b> '+esc(out.err[L])+'</p>';
+ if(!state.solShow)return '<button type="button" class="btn" data-act="solshow" aria-expanded="false">'+t.showSol+'</button>';
+ var main=out.res.filter(function(r){return r.main;})[0]||out.res[0];
+ var mm=function(z){return String(z).replace(/(^|[\s(;])-(?=\d)/g,'$1\u2212');};
+ var txt=function(x){return esc(mm(typeof x==='object'?x[L]:x));};
+ return '<div class="sol-ans" role="status"><small>'+t.ans+'</small>'+out.res.map(function(r){return '<div class="sol-res'+(r===main?' main':'')+'"><span class="k">'+txt(r.k)+'</span><b>'+txt(r.v)+'</b></div>';}).join('')+'</div>'+
+  '<details class="proof" open><summary>'+t.sol+'</summary><ol>'+out.steps.map(function(x){return '<li>'+esc(mm(x[L]))+(x.mx?mxHTML(x.mx):'')+'</li>';}).join('')+'</ol></details><button type="button" class="btn ghost" data-act="solshow" aria-expanded="true">'+t.hideSol+'</button>';
+}
+function solCompute(){
+ var s=state.sol,out=cSolve(s.kind,s.vals);
+ state.solCache={out:out};
+ return state.solCache;
+}
+function drawSol(){
+ var svg=$('svg[data-fig="sol"]');if(!svg||!state.sol)return;
+ var c=state.solCache||solCompute();
+ svg.innerHTML=c.out.ok?renderScene(cScene(c.out),view('sol')):'';
+}
+function solRefresh(){
+ var c=solCompute(),o=$('#solOut');
+ if(o)o.innerHTML=solOutHTML(c.out);
+ var tk=$('#solTask');if(tk)tk.innerHTML=solTaskHTML();
+ drawSol();
+ requestAnimationFrame(sizeInk);
+}
+function solHTML(){
+ solInit();
+ var L=state.lang,t=SOLT[L],tt=T[L],md=state.solMode;
+ var sw='<div class="modes" role="group" aria-label="'+esc(tt.tabs.sol)+'">'+
+  '<button type="button" class="mode" data-act="solmode" data-v="solve" aria-pressed="'+(md==='solve')+'">'+t.mSolve+'</button>'+
+  '<button type="button" class="mode" data-act="solmode" data-v="match" aria-pressed="'+(md==='match')+'">'+t.mMatch+'</button></div>';
+ if(md==='match')return '<div class="stack"><p class="intro">'+tt.intro.sol+'</p>'+sw+matchHTML()+'<p class="src-note">'+tt.srcNote+'</p></div>';
+ return '<div class="stack"><p class="intro">'+tt.intro.sol+'</p>'+sw+
+  '<article class="card sol" id="card-sol"><div class="c-text"><div id="solCtl">'+solControls()+'</div></div>'+
+  '<div class="c-fig"><figure class="fig"><svg data-fig="sol" viewBox="0 0 420 300" role="img" tabindex="0" aria-label="'+esc(tt.tabs.sol)+'"></svg><figcaption>'+t.cap+'</figcaption></figure>'+
+  '<div id="solTask">'+solTaskHTML()+'</div><div class="fig-foot"><span>'+tt.hint+'</span><button type="button" class="link-btn" data-act="reset" data-id="sol">'+tt.reset+'</button></div></div><div class="sol-zone"><div id="solOut"></div><div class="work" aria-hidden="true"><small>'+(L==='ru'?'Место для решения':'Шешуге арналған орын')+'</small></div></div></article>'+
+  '<p class="src-note">'+tt.srcNote+'</p></div>';
+}
+/* ---- matching cards ---- */
+function TS(ru,kk){return {ru:ru,kk:kk};}
+var MATCH=[
+ {t:{ru:'Рисунок → разложение диагонали параллелепипеда',kk:'Сурет → параллелепипед диагоналінің жіктелуі'},
+  n:{ru:'AB = a, AD = b, AA₁ = c. Выделена диагональ или её часть.',kk:'AB = a, AD = b, AA₁ = c. Диагональ немесе оның бөлігі бөлектелген.'},p:[
+  [{img:'g1'},'AC₁ = a + b + c'],[{img:'g2'},'A₁C = a + b − c'],[{img:'g3'},'BD₁ = −a + b + c'],[{img:'g4'},'DB₁ = a − b + c'],[{img:'g5'},'AC = a + b']]},
+ {t:{ru:'Рисунок → вектор',kk:'Сурет → вектор'},
+  n:{ru:'Смотрите, какой вектор выделен на рисунке.',kk:'Суретте қай вектор бөлектелгенін қараңыз.'},p:[
+  [{img:'tm'},'DM = ⅓(a + b + c)'],[{img:'tk'},'DK = ½(a + b)'],[{img:'co'},'AO = ½(a + b + c)'],[{img:'g6'},'AB₁ = a + c'],[{img:'g7'},'AD₁ = b + c']]},
+ {t:{ru:'Вектор → разложение в параллелепипеде',kk:'Вектор → параллелепипедтегі жіктелуі'},
+  n:{ru:'AB = a, AD = b, AA₁ = c.',kk:'AB = a, AD = b, AA₁ = c.'},p:[
+  ['AB₁','a + c'],['AD₁','b + c'],['CC₁','c'],['B₁D₁','−a + b'],['A₁C₁','a + b']]},
+ {t:{ru:'Середины рёбер и центр',kk:'Қырлардың ортасы және центр'},
+  n:{ru:'AB = a, AD = b, AA₁ = c. Найдите AX.',kk:'AB = a, AD = b, AA₁ = c. AX табыңдар.'},p:[
+  [TS('O — центр параллелепипеда','O — параллелепипедтің центрі'),'AO = ½a + ½b + ½c'],
+  [TS('M — середина CC₁','M — CC₁ ортасы'),'AM = a + b + ½c'],
+  [TS('N — середина B₁C₁','N — B₁C₁ ортасы'),'AN = a + ½b + c'],
+  [TS('K — середина BC','K — BC ортасы'),'AK = a + ½b'],
+  [TS('L — середина A₁D₁','L — A₁D₁ ортасы'),'AL = ½b + c']]},
+ {t:{ru:'Образуют ли векторы базис?',kk:'Векторлар базис құра ма?'},p:[
+  ['i(1; 0; 0), j(0; 1; 0), k(0; 0; 1)',TS('базис (Δ = 1)','базис (Δ = 1)')],
+  ['a(1; 2; 3), b(2; 1; 0), c(3; 3; 3)',TS('не базис: c = a + b','базис емес: c = a + b')],
+  ['a(1; 1; 0), b(1; 0; 1), c(0; 1; 1)',TS('базис (Δ = −2)','базис (Δ = −2)')],
+  ['a(1; 0; 0), b(2; 0; 0), c(0; 1; 0)',TS('не базис: a ∥ b','базис емес: a ∥ b')],
+  ['a(1; 2; 0), b(0; 1; 3), c(2; 0; 1)',TS('базис (Δ = 13)','базис (Δ = 13)')]]},
+ {t:{ru:'Разложение d по a(1; 1; 0), b(1; 0; 1), c(0; 1; 1)',kk:'d векторын a(1; 1; 0), b(1; 0; 1), c(0; 1; 1) бойынша жіктеу'},p:[
+  ['d(4; 3; 1)','d = 3a + b'],['d(3; 4; 5)','d = a + 2b + 3c'],['d(0; 2; 2)','d = 2c'],['d(2; 0; 2)','d = 2b'],['d(2; 3; 1)','d = 2a + c']]},
+ {t:{ru:'Действия над векторами p(2; 1; 0) и q(1; −1; 3) в базисе',kk:'Базистегі p(2; 1; 0) және q(1; −1; 3) векторларына амалдар'},p:[
+  ['p + q','(3; 0; 3)'],['p − q','(1; 2; −3)'],['2p','(4; 2; 0)'],['−q','(−1; 1; −3)'],['2p − q','(3; 3; −3)']]},
+ {t:{ru:'Точка пересечения медиан треугольника ABC',kk:'ABC үшбұрышы медианаларының қиылысу нүктесі'},p:[
+  ['A(0; 0; 0), B(3; 3; 0), C(3; 0; 3)','G(2; 1; 1)'],['A(1; 2; 3), B(4; 5; 3), C(1; 5; 6)','G(2; 4; 4)'],['A(0; 0; 0), B(6; 0; 0), C(0; 6; 3)','G(2; 2; 1)'],['A(−1; 0; 2), B(2; 3; −1), C(2; 0; 2)','G(1; 1; 1)'],['A(1; 1; 1), B(4; 1; 1), C(1; 4; 4)','G(2; 2; 2)']]},
+ {t:{ru:'Деление отрезка: A(0; 0; 0), B(6; 6; 6)',kk:'Кесіндіні бөлу: A(0; 0; 0), B(6; 6; 6)'},p:[
+  ['AC : CB = 1','C(3; 3; 3)'],['AC : CB = 2','C(4; 4; 4)'],['AC : CB = 1/2','C(2; 2; 2)'],['AC : CB = 5','C(5; 5; 5)'],['AC : CB = 1/5','C(1; 1; 1)']]},
+ {t:{ru:'Термины и их смысл',kk:'Терминдер және олардың мәні'},p:[
+  [TS('базис пространства','кеңістіктің базисі'),TS('три некомпланарных вектора','компланар емес үш вектор')],
+  [TS('коэффициенты разложения','жіктеу коэффициенттері'),TS('числа x, y, z в равенстве d = x·a + y·b + z·c','d = x·a + y·b + z·c теңдігіндегі x, y, z сандары')],
+  [TS('диагональ параллелепипеда','параллелепипедтің диагоналі'),TS('сумма трёх рёбер из одной вершины','бір төбеден шығатын үш қырдың қосындысы')],
+  [TS('центр параллелепипеда','параллелепипедтің центрі'),TS('середина диагонали','диагональдің ортасы')],
+  [TS('точка пересечения медиан','медианалардың қиылысу нүктесі'),TS('делит медиану 2 : 1 от вершины','медиананы төбеден 2 : 1 бөледі')]]},
+ {t:{ru:'Формулы и их названия',kk:'Формулалар және олардың атаулары'},p:[
+  ['d = x·a + y·b + z·c',TS('разложение по базису','базис бойынша жіктеу')],
+  ['OM = ⅓(OA + OB + OC)',TS('точка пересечения медиан','медианалардың қиылысу нүктесі')],
+  ['OC = (OA + λ·OB)/(1 + λ)',TS('деление отрезка в отношении λ','кесіндіні λ қатынасында бөлу')],
+  ['AC₁ = a + b + c',TS('диагональ параллелепипеда','параллелепипед диагоналі')],
+  ['V = |a·(b × c)|',TS('объём параллелепипеда','параллелепипедтің көлемі')]]},
+ {t:{ru:'Пример из жизни → тема',kk:'Өмірден мысал → тақырып'},p:[
+  [TS('адрес в здании: вдоль, поперёк, вверх','ғимараттағы мекенжай: бойымен, көлденеңінен, жоғары'),TS('разложение по базису','базис бойынша жіктеу')],
+  [TS('диагональ комнаты из угла в угол','бөлменің бұрыштан бұрышқа диагоналі'),TS('диагональ параллелепипеда','параллелепипед диагоналі')],
+  [TS('центр комнаты','бөлменің центрі'),TS('центр параллелепипеда','параллелепипедтің центрі')],
+  [TS('метка на верёвке в доле её длины','арқандағы ұзындығының үлесіндегі белгі'),TS('деление отрезка в отношении','кесіндіні қатынаста бөлу')],
+  [TS('подбор долей трёх ингредиентов','үш ингредиент үлестерін таңдау'),TS('система для коэффициентов разложения','жіктеу коэффициенттеріне арналған жүйе')]]}
+];
+
+/* ---- pictures for matching cards ---- */
+var ARW=1;
+function gpic(a,b,ks){var s=.5;return boxSc(s,ks).concat([Ar(bvx(a),bvx(b),s,'accent','',null,3.6)]);}
+var MIMG={
+ g1:function(){return gpic('A','C1',['A','C1']);},
+ g2:function(){return gpic('A1','C',['A1','C']);},
+ g3:function(){return gpic('B','D1',['B','D1']);},
+ g4:function(){return gpic('D','B1',['D','B1']);},
+ g5:function(){return gpic('A','C',['A','C']);},
+ g6:function(){return gpic('A','B1',['A','B1']);},
+ g7:function(){return gpic('A','D1',['A','D1']);},
+ co:function(){var s=.5,O=vmul(vadd(BA,vadd(BB,BC)),.5);return boxSc(s,['A']).concat([Ar([0,0,0],O,s,'accent','',null,3.6),Pn(O,s,'O',[14,6])]);},
+ tm:function(){var s=.55,D=[0,0,0],a=TT[0],b=TT[1],c=TT[2],M=vmul(vadd(a,vadd(b,c)),1/3);return [lin(a,b,s,'faint',1.8),lin(b,c,s,'faint',1.8),lin(c,a,s,'faint',1.8),Ar(D,a,s,'a','a',[0,16],2.2),Ar(D,b,s,'b','b',[-14,-6],2.2),Ar(D,c,s,'c','c',[-14,-4],2.2),Ar(D,M,s,'accent','',null,3.6),Pn(M,s,'M',[14,8]),Pn(D,s,'D',[-14,10])];},
+ tk:function(){var s=.55,D=[0,0,0],a=TT[0],b=TT[1],c=TT[2],K=vmul(vadd(a,b),.5);return [lin(a,b,s,'faint',1.8),lin(b,c,s,'faint',1.8),lin(c,a,s,'faint',1.8),Ar(D,a,s,'a','a',[0,16],2.2),Ar(D,b,s,'b','b',[-14,-6],2.2),Ar(D,c,s,'c','c',[-14,-4],2.2),Ar(D,K,s,'accent','',null,3.6),Pn(K,s,'K',[14,8]),Pn(D,s,'D',[-14,10])];}
+};
+function mImg(key,n){
+ var f=MIMG[key](),vw={yaw:-.5,pitch:.4},inner;
+ ARW=1.5;
+ try{inner=f.poly?polySVG(f.poly,vw):renderPrims(f,vw);}finally{ARW=1;}
+ return '<span class="mt-img"><svg viewBox="115 10 280 240" role="img" aria-label="'+(state.lang==='ru'?'Рисунок ':'Сурет ')+n+'">'+inner+'</svg></span>';
+}
+function mcell(x,n){return (x&&typeof x==='object'&&x.img)?mImg(x.img,n):esc(mtx(x));}
+function fitImgs(){
+ var l=document.querySelectorAll('.mt-img svg'),i,bb,p=14;
+ for(i=0;i<l.length;i++){
+  try{bb=l[i].getBBox();if(bb.width>10&&bb.height>10){var w=Math.max(bb.width+2*p,170),h=Math.max(bb.height+2*p,135);l[i].setAttribute('viewBox',(bb.x+bb.width/2-w/2)+' '+(bb.y+bb.height/2-h/2)+' '+w+' '+h);}}catch(e){}
+ }
+}
+var _matchRender=matchRender;
+matchRender=function(){_matchRender.apply(this,arguments);fitImgs();};
+var MLET=['А','Б','В','Г','Д'];
+state.solMode='solve';state.solShow=false;
+state.match={set:0,sel:null,map:{},checked:false};
+function mtx(x){return typeof x==='object'?x[state.lang]:x;}
+function mOrder(n,seed){
+ var a=[],i,x=seed*7919+13,j,t;
+ for(i=0;i<n;i++)a.push(i);
+ for(i=n-1;i>0;i--){x=(x*1103515245+12345)%2147483648;j=x%(i+1);t=a[i];a[i]=a[j];a[j]=t;}
+ if(a.every(function(v,k){return v===k;}))a.push(a.shift());
+ return a;
+}
+function matchHTML(){
+ var L=state.lang,t=SOLT[L],m=state.match,S=MATCH[m.set],n=S.p.length,ord=mOrder(n,m.set+1),i,k,h='';
+ var inv={};Object.keys(m.map).forEach(function(l){inv[m.map[l]]=+l;});
+ h+='<div class="modes" role="group" aria-label="'+esc(t.mSets)+'">'+MATCH.map(function(s,si){return '<button type="button" class="mode" data-act="mset" data-i="'+si+'" aria-pressed="'+(si===m.set)+'">'+(si+1)+'. '+esc(s.t[L])+'</button>';}).join('')+'</div>';
+ var cnt=Object.keys(m.map).length;
+ h+='<article class="card match"><div class="m-head"><h2>'+esc(S.t[L])+'</h2><span class="m-cnt">'+cnt+' / '+n+'</span></div><p class="m-help">'+t.mHelp+(S.n?' '+esc(S.n[L]):'')+'</p>';
+ h+='<div class="mt'+(S.p[0][0].img?' has-img':'')+'"><div class="mt-col" role="group" aria-label="'+esc(t.mLeft)+'">';
+ for(i=0;i<n;i++){
+  var got=m.map[i],cls='mt-c'+(S.p[i][0].img?' img':'')+(m.sel===i?' sel':'')+(got!==undefined?' got':''),mark='';
+  if(m.checked){var ok=got===i;cls+=ok?' ok':' bad';mark='<i class="mt-m" aria-hidden="true">'+(ok?'✓':'✗')+'</i>';}
+  h+='<button type="button" class="'+cls+'" data-act="mleft" data-i="'+i+'" aria-pressed="'+(m.sel===i)+'"><span class="mt-n">'+(i+1)+'</span><span class="mt-t">'+mcell(S.p[i][0],i+1)+'</span><span class="mt-b">'+(got!==undefined?MLET[ord.indexOf(got)]:'')+'</span>'+mark+'</button>';
+ }
+ h+='</div><div class="mt-col" role="group" aria-label="'+esc(t.mRight)+'">';
+ for(k=0;k<n;k++){
+  var oi=ord[k],lf=inv[oi];
+  h+='<button type="button" class="mt-c'+(S.p[oi][1].img?' img':'')+(lf!==undefined?' got':'')+'" data-act="mright" data-i="'+oi+'"><span class="mt-n">'+MLET[k]+'</span><span class="mt-t">'+mcell(S.p[oi][1],k+1)+'</span><span class="mt-b">'+(lf!==undefined?(lf+1):'')+'</span></button>';
+ }
+ h+='</div></div>';
+ var fb='';
+ if(m.checked){
+  var sc=0;for(i=0;i<n;i++)if(m.map[i]===i)sc++;
+  fb='<p class="fb" role="status"><b class="'+(sc===n?'ok':'bad')+'">'+sc+' '+T[L].of+' '+n+'.</b> '+(sc===n?t.mAll:t.mFix)+'</p>';
+ }
+ h+=fb+'<div class="m-act"><button type="button" class="btn" data-act="mcheck">'+t.mCheck+'</button><button type="button" class="btn ghost" data-act="mreset">'+t.mReset+'</button></div></article>';
+ return h;
+}
+function matchRender(){var el=$('#view');if(!el)return;var y=window.scrollY;el.innerHTML=solHTML();window.scrollTo(0,y);requestAnimationFrame(sizeInk);}
+document.addEventListener('click',function(e){
+ var el=e.target.closest&&e.target.closest('[data-act^="m"],[data-act="solmode"]');if(!el||state.tab!=='sol')return;
+ var act=el.dataset.act,m=state.match,i=+el.dataset.i,l;
+ if(act==='solmode'){state.solShow=false;state.solMode=el.dataset.v;matchRender();if(state.solMode==='solve')solRefresh();return;}
+ if(act==='mset'){m.set=i;m.sel=null;m.map={};m.checked=false;matchRender();return;}
+ if(act==='mreset'){m.sel=null;m.map={};m.checked=false;matchRender();return;}
+ if(act==='mcheck'){m.checked=true;matchRender();return;}
+ if(act==='mleft'){m.checked=false;if(m.map[i]!==undefined&&m.sel!==i){delete m.map[i];m.sel=null;}else m.sel=(m.sel===i?null:i);matchRender();return;}
+ if(act==='mright'){
+  m.checked=false;
+  for(l in m.map)if(m.map[l]===i){delete m.map[l];m.sel=null;matchRender();return;}
+  if(m.sel!==null){m.map[m.sel]=i;m.sel=null;}
+  matchRender();return;
+ }
+});
+function solAfterRender(){if(state.solMode==='match')return;solRefresh();}
+function solClearEx(){var s=state.sol;s.ex=null;$$('[data-act="solex"]').forEach(function(b){b.setAttribute('aria-pressed','false');});}
+document.addEventListener('change',function(e){
+ var el=e.target,s=state.sol;if(!s||state.tab!=='sol')return;
+ if(el.id==='sol-kind'){state.solShow=false;solKindSet(el.value);$('#solCtl').innerHTML=solControls();solRefresh();}
+ else if(el.classList.contains('sol-sel')){s.vals[el.dataset.key]=el.value;solClearEx();solRefresh();}
+});
+document.addEventListener('input',function(e){
+ var el=e.target,s=state.sol;if(!s||state.tab!=='sol'||!el.classList.contains('sol-in'))return;
+ var v=parseFloat(String(el.value).replace(',','.')),key=el.dataset.key,i=+el.dataset.i;
+ if(!isFinite(v)||((key==='p'||key==='q'||key==='r')&&!(v>0))){el.setAttribute('aria-invalid','true');return;}
+ el.removeAttribute('aria-invalid');
+ if(Array.isArray(s.vals[key]))s.vals[key][i]=v;else s.vals[key]=v;
+ solClearEx();solRefresh();
+});
+document.addEventListener('click',function(e){
+ var el=e.target.closest&&e.target.closest('[data-act="solex"]');if(!el)return;
+ var ex=SOLEX.filter(function(x){return x.id===el.dataset.id;})[0],s=state.sol;
+ state.solShow=false;s.kind=ex.kind;s.vals=JSON.parse(JSON.stringify(ex.vals));s.ex=ex.id;
+ $('#solCtl').innerHTML=solControls();solRefresh();
+});
+
+document.addEventListener('click',function(e){
+ var el=e.target.closest&&e.target.closest('[data-act="solshow"]');if(!el||state.tab!=='sol')return;
+ state.solShow=!state.solShow;
+ var o=$('#solOut');if(o)o.innerHTML=solOutHTML(state.solCache?state.solCache.out:solCompute().out);
+ var b=$('[data-act="solshow"]');if(b)b.focus({preventScroll:true});
+});
+
+/* ---------- boot ---------- */
+function fullRender(){
+ var L=state.lang,t=T[L];
+ document.documentElement.lang=L==='kk'?'kk':'ru';
+ $('#bt').textContent=t.title;$('#bs').textContent=t.sub;
+ $$('.seg button[data-lang]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.lang===L));});
+ applySize();
+ renderTabs();renderTheme();loadStrokes();renderView();renderPen();
+ requestAnimationFrame(sizeInk);
+}
+fullRender();
+if(window.ResizeObserver)new ResizeObserver(function(){sizeInk();}).observe($('#view'));
+window.addEventListener('resize',sizeInk);
+})();
+</script><script>
+/* subscript fallback: Unicode ₀-₉ -> real <sub>/<tspan> (fonts of some touch panels lack these glyphs) */
+(function(){
+var RE=/[₀-₉]+/, RG=/([₀-₉]+)/g, SV='http://www.w3.org/2000/svg';
+function dig(s){return s.replace(/[₀-₉]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0x2080+48);});}
+function inSvg(n){var p=n.parentNode;while(p&&p.nodeType===1){if(p.namespaceURI===SV)return true;p=p.parentNode;}return false;}
+function fix(t){
+ var par=t.parentNode;if(!par||!RE.test(t.nodeValue))return;
+ var tag=par.nodeName.toLowerCase();
+ if(tag==='script'||tag==='style'||tag==='textarea')return;
+ if(tag==='option'||tag==='title'){t.nodeValue=dig(t.nodeValue);return;}
+ var parts=t.nodeValue.split(RG),frag=document.createDocumentFragment(),svg=inSvg(t),i,sub;
+ for(i=0;i<parts.length;i++){
+  if(!parts[i])continue;
+  sub=(i%2===1);
+  if(svg){
+   var ts=document.createElementNS(SV,'tspan');
+   if(sub){ts.setAttribute('dy','0.28em');ts.setAttribute('font-size','72%');ts.textContent=dig(parts[i]);}
+   else{ts.textContent=parts[i];if(i>1)ts.setAttribute('dy','-0.28em');}
+   frag.appendChild(ts);
+  }else if(sub){var s=document.createElement('sub');s.className='sbx';s.textContent=dig(parts[i]);frag.appendChild(s);}
+  else frag.appendChild(document.createTextNode(parts[i]));
+ }
+ par.replaceChild(frag,t);
+}
+function walk(n){
+ if(n.nodeType===3){fix(n);return;}
+ if(n.nodeType!==1)return;
+ var w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT,null),a=[],x;
+ while((x=w.nextNode()))if(RE.test(x.nodeValue))a.push(x);
+ a.forEach(fix);
+}
+var st=document.createElement('style');st.textContent='sub.sbx{font-size:.72em;line-height:0;vertical-align:baseline;position:relative;top:.28em}';document.head.appendChild(st);
+var busy=false;
+new MutationObserver(function(ms){
+ if(busy)return;busy=true;
+ ms.forEach(function(m){
+  if(m.type==='characterData')fix(m.target);
+  else m.addedNodes.forEach(walk);
+ });
+ busy=false;
+}).observe(document.body||document.documentElement,{childList:true,subtree:true,characterData:true});
+walk(document.body||document.documentElement);
+})();
+</script>
